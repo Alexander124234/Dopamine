@@ -15,6 +15,9 @@
 #import "DOLogCrashViewController.h"
 #import <pthread.h>
 #import <sys/sysctl.h>
+#import <spawn.h>
+#import <sys/wait.h>
+extern char **environ;
 #import <libjailbreak/libjailbreak.h>
 
 @interface DOMainViewController ()
@@ -32,6 +35,67 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self setupStack];
+    NSArray<NSString *> *labArguments = NSProcessInfo.processInfo.arguments;
+    NSUInteger labExecIndex = [labArguments indexOfObject:@"--lab-root-exec"];
+    if (labExecIndex != NSNotFound && labExecIndex + 1 < labArguments.count) {
+        // Lab only: with the jailbreak live, run one shell command as root
+        // outside the sandbox and report its exit status on the console.
+        // Root and the sandbox exemption come from the jailbreak server, which
+        // lends this process launchd's credential for the duration.
+        NSString *command = labArguments[labExecIndex + 1];
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            DOEnvironmentManager *environment = [DOEnvironmentManager sharedManager];
+            if (![environment isJailbroken]) {
+                printf("LAB_ROOT_EXEC not jailbroken\n");
+                fflush(stdout);
+                exit(3);
+            }
+            __block int spawnResult = -1;
+            __block int status = -1;
+            __block uid_t uidInside = (uid_t)-1;
+            [environment runAsRoot:^{
+                [environment runUnsandboxed:^{
+                    uidInside = geteuid();
+                    const char *shell = JBROOT_PATH("/bin/sh");
+                    char *const argv[] = { (char *)shell, "-c", (char *)command.UTF8String, NULL };
+                    setenv("PATH", "/var/jb/usr/local/sbin:/var/jb/usr/local/bin:/var/jb/usr/sbin:/var/jb/usr/bin:/var/jb/sbin:/var/jb/bin:/usr/sbin:/usr/bin:/sbin:/bin", 1);
+                    setenv("HOME", "/var/root", 1);
+                    setenv("TERM", "dumb", 1);
+                    setenv("DEBIAN_FRONTEND", "noninteractive", 1);
+                    pid_t pid = 0;
+                    spawnResult = posix_spawn(&pid, shell, NULL, NULL, argv, environ);
+                    if (spawnResult == 0) waitpid(pid, &status, 0);
+                }];
+            }];
+            usleep(300000);
+            printf("LAB_ROOT_EXEC uid=%d spawn=%d status=%#x uid_after=%d\n", uidInside, spawnResult, status, geteuid());
+            fflush(stdout);
+            usleep(300000);
+            exit(spawnResult == 0 && status == 0 ? 0 : 4);
+        });
+        return;
+    }
+    if ([NSProcessInfo.processInfo.arguments containsObject:@"--lab-auto-jailbreak"]) {
+        BOOL canStart = self.jailbreakBtn.enabled;
+        self.jailbreakBtn.enabled = NO;
+        // This path skips expandButton:, so the inner button stays live while
+        // the jailbreak thread holds canStartJailbreak. A tap then runs
+        // expandButton: on the main thread, which blocks on that mutex until
+        // FrontBoard kills the app (r6: 0x8BADF00D in the middle of a Terminus
+        // relay restore). Block touches, and keep the screen awake because
+        // a locked screen suspends the app in the middle of the exploit.
+        self.jailbreakBtn.userInteractionEnabled = NO;
+        UIApplication.sharedApplication.idleTimerDisabled = YES;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC),
+                       dispatch_get_main_queue(), ^{
+            if (canStart) {
+                NSLog(@"LAB_AUTO_JAILBREAK start");
+                [self startJailbreak];
+            } else {
+                NSLog(@"LAB_AUTO_JAILBREAK unavailable");
+            }
+        });
+    }
 }
 
 -(void)setupStack
@@ -198,6 +262,8 @@
 
 - (void)startJailbreak
 {
+    // A locked screen suspends the app in the middle of the exploit.
+    UIApplication.sharedApplication.idleTimerDisabled = YES;
     DOJailbreaker *jailbreaker = [[DOJailbreaker alloc] init];
 
     [[DOUIManager sharedInstance] startLogCapture];
@@ -269,7 +335,12 @@
                 // No errors
                 [[DOUIManager sharedInstance] completeJailbreak];
                 [self fadeToBlack: ^{
-                    [jailbreaker finalize];
+                    // Off the main thread: finalize can run a long lab step, and a
+                    // blocked main thread gets the app killed by the scene watchdog
+                    // while its credential is still elevated.
+                    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                        [jailbreaker finalize];
+                    });
                 }];
             }
         });
