@@ -3552,6 +3552,7 @@
 					"-lz",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.opa334.Terminus;
+				USE_HEADERMAP = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -3602,6 +3603,7 @@
 					"-lz",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.opa334.Terminus;
+				USE_HEADERMAP = NO;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
