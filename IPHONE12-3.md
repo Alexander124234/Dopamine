@@ -69,3 +69,5 @@ Sileo 2.5.1 needs two fixes to run root commands on a rootless iOS 27 install. T
 - The persona-based root spawn fails with EPERM. The bundled executable uses Sileo's own `giveMeRoot` fallback (`scripts/patch-sileo-persona.c`).
 
 The app also installs the bundled `dhinakg-keyring` package for the ElleKit source, keeps an existing APT sources file, and makes Sileo's package-list cache owned by `mobile`.
+
+Root SSH from a Mac terminal is described in [SSH.md](SSH.md).
