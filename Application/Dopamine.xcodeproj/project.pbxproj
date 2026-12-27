@@ -81,7 +81,6 @@
 		3165D0073020A584002737DA /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3165D0063020A584002737DA /* IOKit.framework */; };
 		3165D0083020A58D002737DA /* libjailbreak.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C3B2E03301BC1F400C979A6 /* libjailbreak.dylib */; platformFilter = ios; };
 		3165D0093020A58D002737DA /* libjailbreak.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 8C3B2E03301BC1F400C979A6 /* libjailbreak.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		51F19D052BBF456200896361 /* libpartial.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 51AB98D92BBF44390042EA7B /* libpartial.a */; };
 		7CD8FC3F3022AADF00AF864E /* utils.c in Sources */ = {isa = PBXBuildFile; fileRef = 7CD8FC3B3022AADF00AF864E /* utils.c */; };
 		7CD8FC403022AADF00AF864E /* momentarius_a12.c in Sources */ = {isa = PBXBuildFile; fileRef = 7CD8FC373022AADF00AF864E /* momentarius_a12.c */; };
 		7CD8FC413022AADF00AF864E /* momentarius_a13.c in Sources */ = {isa = PBXBuildFile; fileRef = 7CD8FC393022AADF00AF864E /* momentarius_a13.c */; };
@@ -101,6 +100,9 @@
 		8C05B0182B632925001A7CF3 /* badRecovery.s in Sources */ = {isa = PBXBuildFile; fileRef = 8C05B0172B632925001A7CF3 /* badRecovery.s */; };
 		8C05C59F2B75A1770097A931 /* bootstrap_1800.tar.zst in Resources */ = {isa = PBXBuildFile; fileRef = 8C05C59E2B759F8A0097A931 /* bootstrap_1800.tar.zst */; };
 		8C05C5A02B75A17A0097A931 /* bootstrap_1900.tar.zst in Resources */ = {isa = PBXBuildFile; fileRef = 8C05C59D2B759F8A0097A931 /* bootstrap_1900.tar.zst */; };
+		7E0000000000000000000071 /* dhinakg-keyring.deb in Resources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000070 /* dhinakg-keyring.deb */; };
+		7E0000000000000000000073 /* giveMeRoot-sileo-fixed.bin in Resources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000072 /* giveMeRoot-sileo-fixed.bin */; };
+		7E0000000000000000000075 /* sileo-persona-fixed.bin in Resources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000074 /* sileo-persona-fixed.bin */; };
 		8C2131912B50CA4B008E682C /* krkw.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C2131782B50CA4B008E682C /* krkw.h */; };
 		8C2131922B50CA4B008E682C /* kread_sem_open.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C21317B2B50CA4B008E682C /* kread_sem_open.h */; };
 		8C2131932B50CA4B008E682C /* kread_IOSurface.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C21317C2B50CA4B008E682C /* kread_IOSurface.h */; };
@@ -574,6 +576,9 @@
 		8C05B0172B632925001A7CF3 /* badRecovery.s */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.asm; path = badRecovery.s; sourceTree = "<group>"; };
 		8C05C59D2B759F8A0097A931 /* bootstrap_1900.tar.zst */ = {isa = PBXFileReference; lastKnownFileType = file; path = bootstrap_1900.tar.zst; sourceTree = "<group>"; };
 		8C05C59E2B759F8A0097A931 /* bootstrap_1800.tar.zst */ = {isa = PBXFileReference; lastKnownFileType = file; path = bootstrap_1800.tar.zst; sourceTree = "<group>"; };
+		7E0000000000000000000070 /* dhinakg-keyring.deb */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = "dhinakg-keyring.deb"; sourceTree = "<group>"; };
+		7E0000000000000000000072 /* giveMeRoot-sileo-fixed.bin */ = {isa = PBXFileReference; lastKnownFileType = file; path = "giveMeRoot-sileo-fixed.bin"; sourceTree = "<group>"; };
+		7E0000000000000000000074 /* sileo-persona-fixed.bin */ = {isa = PBXFileReference; lastKnownFileType = file; path = "sileo-persona-fixed.bin"; sourceTree = "<group>"; };
 		8C1FC8422B6460FD00282536 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8C2131782B50CA4B008E682C /* krkw.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = krkw.h; sourceTree = "<group>"; };
 		8C21317B2B50CA4B008E682C /* kread_sem_open.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = kread_sem_open.h; sourceTree = "<group>"; };
@@ -891,7 +896,6 @@
 				8C46D7252B588973002899DB /* libzstd in Frameworks */,
 				8C3B2DFE301BC18300C979A6 /* ClearSword.framework in Frameworks */,
 				8CDD08412B4F6D8700A32B61 /* libgrabkernel2.a in Frameworks */,
-				51F19D052BBF456200896361 /* libpartial.a in Frameworks */,
 				8C3B2DF4301BC05200C979A6 /* ClearSword.framework in Frameworks */,
 				042479E52B66B0DD0082581B /* Preferences.framework in Frameworks */,
 				8C029F662B4E2E970071DE58 /* libcompression.tbd in Frameworks */,
@@ -1493,6 +1497,9 @@
 			children = (
 				8C05C59E2B759F8A0097A931 /* bootstrap_1800.tar.zst */,
 				8C05C59D2B759F8A0097A931 /* bootstrap_1900.tar.zst */,
+				7E0000000000000000000070 /* dhinakg-keyring.deb */,
+				7E0000000000000000000072 /* giveMeRoot-sileo-fixed.bin */,
+				7E0000000000000000000074 /* sileo-persona-fixed.bin */,
 				8CB94F032B59E17A0098BAFD /* basebin.tar */,
 				8CB94F022B59E17A0098BAFD /* basebin.tc */,
 				8C512B8B2B5C9DE800C6F14A /* sileo.deb */,
@@ -2153,6 +2160,9 @@
 				8C56D4CA2B7C102B001C03D3 /* LICENSE_Procursus.md in Resources */,
 				8CCD2FC42B77AAA000F9C5DA /* basebin-link.deb in Resources */,
 				8C05C5A02B75A17A0097A931 /* bootstrap_1900.tar.zst in Resources */,
+				7E0000000000000000000071 /* dhinakg-keyring.deb in Resources */,
+				7E0000000000000000000073 /* giveMeRoot-sileo-fixed.bin in Resources */,
+				7E0000000000000000000075 /* sileo-persona-fixed.bin in Resources */,
 				8C05C59F2B75A1770097A931 /* bootstrap_1800.tar.zst in Resources */,
 				042479A42B66916B0082581B /* Credits.plist in Resources */,
 				8C2875212BD850B4008B24DA /* LICENSE_libgrabkernel2.md in Resources */,

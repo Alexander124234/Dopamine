@@ -12,9 +12,19 @@
 #import <libjailbreak/info.h>
 #import <libjailbreak/util.h>
 #import <libjailbreak/jbclient_xpc.h>
+#import <libjailbreak/signatures.h>
+#import <libjailbreak/trustcache.h>
+#import <CommonCrypto/CommonDigest.h>
 #import <sys/mount.h>
+#import <sys/mman.h>
 #import <dlfcn.h>
 #import <sys/stat.h>
+#import <errno.h>
+#import <fcntl.h>
+#import <stdio.h>
+#import <stdlib.h>
+#import <string.h>
+#import <unistd.h>
 #import "NSString+Version.h"
 
 #define LIBKRW_DOPAMINE_BUNDLED_VERSION @"2.0.3"
@@ -28,6 +38,84 @@ static NSDictionary *gBundledPackages = @{
     @"dopamine-basebin-link" : BASEBIN_LINK_BUNDLED_VERSION,
     @"launchctl" : LAUNCHCTL_BUNDLED_VERSION,
 };
+
+static int set_sileo_file_permissions(const char *path, mode_t mode)
+{
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return -1;
+    struct stat st;
+    int result = fstat(fd, &st);
+    if (result == 0 && !S_ISREG(st.st_mode)) {
+        errno = EINVAL;
+        result = -1;
+    }
+    if (result == 0) result = fchown(fd, 0, 0);
+    // chown clears setuid, so mode must be applied after ownership.
+    if (result == 0) result = fchmod(fd, mode);
+    if (result == 0) result = fstat(fd, &st);
+    if (result == 0 && (st.st_uid != 0 || st.st_gid != 0 || (st.st_mode & 07777) != mode)) {
+        errno = EPERM;
+        result = -1;
+    }
+    int savedErrno = errno;
+    close(fd);
+    errno = savedErrno;
+    return result;
+}
+
+typedef NS_ENUM(NSInteger, SileoBinaryState) {
+    SileoBinaryUnknown,
+    SileoBinaryStock,
+    SileoBinaryPatched,
+};
+
+static SileoBinaryState sileo_binary_state(const char *path)
+{
+    // Accept the exact package binary and the ad hoc CodeDirectory form iOS
+    // creates when launching it. The patched executable has the same two forms.
+    static const unsigned char stock[][CC_SHA256_DIGEST_LENGTH] = {
+        // Binary in the bundled Debian package.
+        {0x90, 0xfe, 0x89, 0x71, 0xb8, 0xe9, 0xb6, 0xf0,
+         0xac, 0xef, 0xc2, 0x68, 0x24, 0xea, 0x50, 0xc5,
+         0x69, 0x99, 0x5d, 0x67, 0x98, 0x1e, 0x6a, 0x1b,
+         0xc0, 0x68, 0xc5, 0x15, 0x64, 0x15, 0x35, 0x52},
+        // The same executable after the installed CodeDirectory was marked ad hoc.
+        {0x5f, 0xab, 0x8f, 0xdc, 0x8a, 0x59, 0xfa, 0x6d,
+         0x4d, 0x21, 0xf4, 0xe9, 0x4b, 0x4c, 0xad, 0x20,
+         0xb6, 0x75, 0xa5, 0x21, 0xda, 0x49, 0x40, 0xef,
+         0x65, 0x44, 0xd5, 0x65, 0xb5, 0x49, 0x34, 0x16},
+    };
+    static const unsigned char patched[][CC_SHA256_DIGEST_LENGTH] = {
+        // Bundled, signed replacement.
+        {0x0c, 0x0f, 0xe0, 0x4c, 0x9c, 0xdd, 0x07, 0xfc,
+         0xc8, 0x9b, 0xec, 0xa5, 0x42, 0x01, 0x21, 0xf9,
+         0x25, 0x73, 0x94, 0x1b, 0xb0, 0xe6, 0x70, 0xd7,
+         0x51, 0x25, 0xa3, 0x40, 0x00, 0x8d, 0xff, 0x87},
+        // The replacement after the installed CodeDirectory is marked ad hoc.
+        {0xef, 0xcd, 0xac, 0x2f, 0xe2, 0x62, 0x46, 0x05,
+         0xbc, 0xe1, 0xd2, 0xc0, 0xe7, 0x81, 0xf2, 0x30,
+         0x95, 0x03, 0x3b, 0x4c, 0x63, 0xfe, 0x65, 0xc7,
+         0x3e, 0x2f, 0xe7, 0x40, 0x7e, 0xf2, 0xd0, 0x75},
+    };
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return SileoBinaryUnknown;
+    struct stat st;
+    BOOL valid = fstat(fd, &st) == 0 && S_ISREG(st.st_mode) &&
+                 (st.st_size == 4539872 || st.st_size == 4517744);
+    void *bytes = valid ? mmap(NULL, (size_t)st.st_size, PROT_READ, MAP_PRIVATE, fd, 0) : MAP_FAILED;
+    close(fd);
+    if (bytes == MAP_FAILED) return SileoBinaryUnknown;
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    CC_SHA256(bytes, (CC_LONG)st.st_size, digest);
+    munmap(bytes, (size_t)st.st_size);
+    for (size_t i = 0; i < sizeof stock / sizeof stock[0]; i++) {
+        if (memcmp(digest, stock[i], sizeof stock[i]) == 0) return SileoBinaryStock;
+    }
+    for (size_t i = 0; i < sizeof patched / sizeof patched[0]; i++) {
+        if (memcmp(digest, patched[i], sizeof patched[i]) == 0) return SileoBinaryPatched;
+    }
+    return SileoBinaryUnknown;
+}
 
 struct hfs_mount_args {
     char    *fspec;
@@ -391,26 +479,32 @@ NSString *const bootstrapErrorDomain = @"BootstrapErrorDomain";
             return;
         }
         
-        NSString *defaultSources = @"Types: deb\n"
-            @"URIs: https://repo.chariz.com/\n"
-            @"Suites: ./\n"
-            @"Components:\n"
-            @"\n"
-            @"Types: deb\n"
-            @"URIs: https://havoc.app/\n"
-            @"Suites: ./\n"
-            @"Components:\n"
-            @"\n"
-            @"Types: deb\n"
-            @"URIs: http://apt.thebigboss.org/repofiles/cydia/\n"
-            @"Suites: stable\n"
-            @"Components: main\n"
-            @"\n"
-            @"Types: deb\n"
-            @"URIs: https://ellekit.space/\n"
-            @"Suites: ./\n"
-            @"Components:\n";
-        [defaultSources writeToFile:JBROOT_PATH(@"/etc/apt/sources.list.d/default.sources") atomically:NO encoding:NSUTF8StringEncoding error:nil];
+        NSString *sourcesPath = JBROOT_PATH(@"/etc/apt/sources.list.d/default.sources");
+        if (![[NSFileManager defaultManager] fileExistsAtPath:sourcesPath]) {
+            NSString *defaultSources = @"Types: deb\n"
+                @"URIs: https://repo.chariz.com/\n"
+                @"Suites: ./\n"
+                @"Components:\n"
+                @"\n"
+                @"Types: deb\n"
+                @"URIs: https://havoc.app/\n"
+                @"Suites: ./\n"
+                @"Components:\n"
+                @"\n"
+                @"Types: deb\n"
+                @"URIs: https://ellekit.space/\n"
+                @"Suites: ./\n"
+                @"Components:\n";
+            NSError *sourcesError = nil;
+            if (![defaultSources writeToFile:sourcesPath atomically:YES
+                                      encoding:NSUTF8StringEncoding error:&sourcesError]) {
+                completion([NSError errorWithDomain:bootstrapErrorDomain
+                                               code:BootstrapErrorCodeFailedFinalising
+                                           userInfo:@{NSLocalizedDescriptionKey:
+                                               [NSString stringWithFormat:@"Failed writing APT sources: %@", sourcesError.localizedDescription]}]);
+                return;
+            }
+        }
         
         NSString *mobilePreferencesPath = JBROOT_PATH(@"/var/mobile/Library/Preferences");
         if (![[NSFileManager defaultManager] fileExistsAtPath:mobilePreferencesPath]) {
@@ -531,6 +625,128 @@ NSString *const bootstrapErrorDomain = @"BootstrapErrorDomain";
     return [installedVersion numericalVersionRepresentation] < [bundledVersion numericalVersionRepresentation];
 }
 
+- (NSError *)repairSileoRootHelper
+{
+    // The replacement is built for this exact helper layout. Leave later
+    // Sileo versions to their own package scripts.
+    if (![[self installedVersionForPackageWithIdentifier:@"org.coolstar.sileo"] isEqualToString:@"2.5.1"]) return nil;
+    NSString *helperPath = JBROOT_PATH(@"/Applications/Sileo.app/giveMeRoot");
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    if (![fileManager fileExistsAtPath:helperPath]) return nil;
+
+    // Sileo 2.5.1 checks /Applications/Sileo.app/Sileo in giveMeRoot. On a
+    // rootless install that path is on the sealed system volume, so its
+    // parent-process check cannot begin. The bundled helper changes only
+    // that path; its parent validation and entitlements are preserved.
+    NSString *fixedPath = [[NSBundle mainBundle].bundlePath stringByAppendingPathComponent:@"giveMeRoot-sileo-fixed.bin"];
+    NSError *error = nil;
+    if (![fileManager contentsEqualAtPath:helperPath andPath:fixedPath]) {
+        NSString *stagingPath = [helperPath stringByAppendingFormat:@".dopamine-%d", getpid()];
+        [fileManager removeItemAtPath:stagingPath error:nil];
+        if (![fileManager copyItemAtPath:fixedPath toPath:stagingPath error:&error]) {
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return error;
+        }
+        if (set_sileo_file_permissions(stagingPath.fileSystemRepresentation, 04755) != 0) {
+            int savedErrno = errno;
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return [NSError errorWithDomain:NSPOSIXErrorDomain code:savedErrno
+                                   userInfo:@{NSLocalizedDescriptionKey: @"Failed preparing Sileo root helper permissions"}];
+        }
+        if (rename(stagingPath.fileSystemRepresentation, helperPath.fileSystemRepresentation) != 0) {
+            int savedErrno = errno;
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                                   userInfo:@{NSLocalizedDescriptionKey:
+                                       [NSString stringWithFormat:@"Failed replacing Sileo root helper: %s", strerror(savedErrno)]}];
+        }
+    }
+    if (set_sileo_file_permissions(helperPath.fileSystemRepresentation, 04755) != 0) {
+        return [NSError errorWithDomain:NSPOSIXErrorDomain code:errno
+                               userInfo:@{NSLocalizedDescriptionKey: @"Failed setting Sileo root helper permissions"}];
+    }
+
+    cdhash_t *cdhashes = NULL;
+    uint32_t count = 0;
+    file_collect_untrusted_cdhashes_by_path(helperPath.fileSystemRepresentation, &cdhashes, &count);
+    if (count > 1 || (count == 1 && !cdhashes)) {
+        free(cdhashes);
+        return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                               userInfo:@{NSLocalizedDescriptionKey: @"Invalid Sileo root helper signature"}];
+    }
+    int trustResult = count == 1 ? jb_trustcache_add_cdhashes(cdhashes, 1) : 0;
+    free(cdhashes);
+    if (trustResult != 0) {
+        return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                               userInfo:@{NSLocalizedDescriptionKey:
+                                   [NSString stringWithFormat:@"Failed trusting Sileo root helper: %d", trustResult]}];
+    }
+    return nil;
+}
+
+- (NSError *)repairSileoExecutable
+{
+    if (![[self installedVersionForPackageWithIdentifier:@"org.coolstar.sileo"] isEqualToString:@"2.5.1"]) return nil;
+    NSString *sileoPath = JBROOT_PATH(@"/Applications/Sileo.app/Sileo");
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    if (![fileManager fileExistsAtPath:sileoPath]) return nil;
+
+    // Sileo 2.5.1 uses a root persona on iOS 13+, but this build's persona
+    // spawn fails with EPERM on iOS 27. These two instruction changes select
+    // Sileo's existing giveMeRoot path for APT and other root commands.
+    NSString *fixedPath = [[NSBundle mainBundle].bundlePath stringByAppendingPathComponent:@"sileo-persona-fixed.bin"];
+    NSError *error = nil;
+    SileoBinaryState state = sileo_binary_state(sileoPath.fileSystemRepresentation);
+    if (state == SileoBinaryUnknown) {
+        [[DOUIManager sharedInstance] sendLog:@"Skipping unsupported Sileo executable" debug:YES];
+        return nil;
+    }
+    if (state == SileoBinaryStock) {
+        if (sileo_binary_state(fixedPath.fileSystemRepresentation) != SileoBinaryPatched) {
+            return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                                   userInfo:@{NSLocalizedDescriptionKey: @"Invalid bundled Sileo executable"}];
+        }
+        NSString *stagingPath = [sileoPath stringByAppendingFormat:@".dopamine-%d", getpid()];
+        [fileManager removeItemAtPath:stagingPath error:nil];
+        if (![fileManager copyItemAtPath:fixedPath toPath:stagingPath error:&error]) {
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return error;
+        }
+        if (set_sileo_file_permissions(stagingPath.fileSystemRepresentation, 0755) != 0) {
+            int savedErrno = errno;
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return [NSError errorWithDomain:NSPOSIXErrorDomain code:savedErrno
+                                   userInfo:@{NSLocalizedDescriptionKey: @"Failed preparing Sileo executable permissions"}];
+        }
+        if (rename(stagingPath.fileSystemRepresentation, sileoPath.fileSystemRepresentation) != 0) {
+            int savedErrno = errno;
+            [fileManager removeItemAtPath:stagingPath error:nil];
+            return [NSError errorWithDomain:NSPOSIXErrorDomain code:savedErrno
+                                   userInfo:@{NSLocalizedDescriptionKey: @"Failed replacing Sileo executable"}];
+        }
+    }
+    if (set_sileo_file_permissions(sileoPath.fileSystemRepresentation, 0755) != 0) {
+        return [NSError errorWithDomain:NSPOSIXErrorDomain code:errno
+                               userInfo:@{NSLocalizedDescriptionKey: @"Failed setting Sileo executable permissions"}];
+    }
+
+    cdhash_t *cdhashes = NULL;
+    uint32_t count = 0;
+    file_collect_untrusted_cdhashes_by_path(sileoPath.fileSystemRepresentation, &cdhashes, &count);
+    if (count > 1 || (count == 1 && !cdhashes)) {
+        free(cdhashes);
+        return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                               userInfo:@{NSLocalizedDescriptionKey: @"Invalid Sileo executable signature"}];
+    }
+    int trustResult = count == 1 ? jb_trustcache_add_cdhashes(cdhashes, 1) : 0;
+    free(cdhashes);
+    if (trustResult != 0) {
+        return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                               userInfo:@{NSLocalizedDescriptionKey: @"Failed trusting Sileo executable"}];
+    }
+    return nil;
+}
+
 - (NSError *)finalizeBootstrap
 {
     // Initial setup on first jailbreak
@@ -543,6 +759,54 @@ NSString *const bootstrapErrorDomain = @"BootstrapErrorDomain";
         
         NSError *error = [self installPackageManagers];
         if (error) return error;
+    }
+
+    NSError *helperError = [self repairSileoRootHelper];
+    if (helperError) return helperError;
+    NSError *sileoError = [self repairSileoExecutable];
+    if (sileoError) return sileoError;
+
+    // The ElleKit source needs this key before Sileo can refresh it. Bundle
+    // the keyring so a fresh bootstrap does not depend on network access.
+    if (![self installedVersionForPackageWithIdentifier:@"dhinakg-keyring"]) {
+        NSString *keyringPath = [[NSBundle mainBundle].bundlePath stringByAppendingPathComponent:@"dhinakg-keyring.deb"];
+        int r = [self installPackage:keyringPath];
+        if (r != 0) {
+            return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                                   userInfo:@{NSLocalizedDescriptionKey:
+                                       [NSString stringWithFormat:@"Failed to install ElleKit keyring: %d", r]}];
+        }
+    }
+
+    // Sileo copies package indexes here while running as mobile. An absent or
+    // root-owned cache makes GET fail even when APT's own lists are valid.
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    NSString *sileoListsPath = JBROOT_PATH(@"/var/lib/apt/sileolists");
+    NSDictionary *mobileOwner = @{NSFileOwnerAccountID: @501, NSFileGroupOwnerAccountID: @501};
+    NSError *cacheError = nil;
+    if (![fileManager createDirectoryAtPath:sileoListsPath withIntermediateDirectories:YES
+                                attributes:@{NSFileOwnerAccountID: @501,
+                                             NSFileGroupOwnerAccountID: @501,
+                                             NSFilePosixPermissions: @0755}
+                                     error:&cacheError] ||
+        ![fileManager setAttributes:@{NSFileOwnerAccountID: @501,
+                                     NSFileGroupOwnerAccountID: @501,
+                                     NSFilePosixPermissions: @0755}
+                      ofItemAtPath:sileoListsPath error:&cacheError]) {
+        return [NSError errorWithDomain:bootstrapErrorDomain code:BootstrapErrorCodeFailedFinalising
+                               userInfo:@{NSLocalizedDescriptionKey:
+                                   [NSString stringWithFormat:@"Failed preparing Sileo package lists: %@", cacheError.localizedDescription]}];
+    }
+    NSArray<NSString *> *cachedNames = [fileManager contentsOfDirectoryAtPath:sileoListsPath error:&cacheError];
+    if (!cachedNames) return cacheError;
+    for (NSString *name in cachedNames) {
+        NSString *cachedPath = [sileoListsPath stringByAppendingPathComponent:name];
+        NSDictionary *attributes = [fileManager attributesOfItemAtPath:cachedPath error:&cacheError];
+        if (!attributes) return cacheError;
+        if ([attributes[NSFileType] isEqualToString:NSFileTypeRegular] &&
+            ![fileManager setAttributes:mobileOwner ofItemAtPath:cachedPath error:&cacheError]) {
+            return cacheError;
+        }
     }
     
     BOOL shouldInstallLibroot = [self shouldInstallPackage:@"libroot-dopamine"];

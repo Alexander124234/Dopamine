@@ -60,3 +60,12 @@ BaseBin:
 - The bypass lands on a random GPU power cycle. It has not missed with the 20-cycle cap, but it can.
 - `root_steal_ucred` still lends the kernel credential to `jbctl`, as upstream does.
 - Upstream commits after `0be1062` are not merged. They target another build (24A446) and are still changing.
+
+## Sileo on iOS 27
+
+Sileo 2.5.1 needs two fixes to run root commands on a rootless iOS 27 install. The app applies both during finalize, only to the exact 2.5.1 build:
+
+- `giveMeRoot` checks the app path on the sealed system volume. The bundled helper checks `/var/jb/Applications/Sileo.app/Sileo` instead (`scripts/patch-sileo-helper.c`).
+- The persona-based root spawn fails with EPERM. The bundled executable uses Sileo's own `giveMeRoot` fallback (`scripts/patch-sileo-persona.c`).
+
+The app also installs the bundled `dhinakg-keyring` package for the ElleKit source, keeps an existing APT sources file, and makes Sileo's package-list cache owned by `mobile`.
