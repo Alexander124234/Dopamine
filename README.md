@@ -2,6 +2,9 @@
 
 # Dopamine
 
+> **This fork targets one device: iPhone 11 Pro (iPhone12,3) on iOS 27.2 (24B119).**
+> It is the only device and build it was tested on. See [IPHONE12-3.md](IPHONE12-3.md) for what was changed, how to build, and known limits. Downloads are on this repository's Releases page. For every other device, use upstream Dopamine.
+
 A rootless semi-untethered jailbreak for iOS 15.0 - 17.3.1 (arm64e), iOS 15.0 - 18.7.1, 26.0 - 26.0.1 (A12/A13), iOS 27.0 - 27.2.1 (A13) and iOS 15.0 - 18.7.1 (arm64). More details will follow here soon.
 
 iOS 27 support uses Terminus and currently covers iOS 27.2.1 (24B156) on iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max and iPhone SE (2nd generation), plus iOS 27.0.1 (24A446) on iPhone SE (2nd generation).
