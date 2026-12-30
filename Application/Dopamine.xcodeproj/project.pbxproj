@@ -257,6 +257,7 @@
 		8CF3E8682F72DD9400931CA8 /* DarkSword.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8CF3E8582F72D45800931CA8 /* DarkSword.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		7E0000000000000000000050 /* Terminus.h in Headers */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000002 /* Terminus.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7E0000000000000000000051 /* Terminus.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000003 /* Terminus.m */; };
+		7E0000000000000000000203 /* sptm_gmmu_poc.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000201 /* sptm_gmmu_poc.m */; };
 		7E0000000000000000000052 /* krw.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000011 /* krw.m */; };
 		7E0000000000000000000053 /* krw_api.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000014 /* krw_api.m */; };
 		7E0000000000000000000054 /* hwx_layout.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000015 /* hwx_layout.m */; };
@@ -751,6 +752,8 @@
 		7E0000000000000000000001 /* Terminus.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Terminus.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7E0000000000000000000002 /* Terminus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Terminus.h; sourceTree = "<group>"; };
 		7E0000000000000000000003 /* Terminus.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Terminus.m; sourceTree = "<group>"; };
+		7E0000000000000000000201 /* sptm_gmmu_poc.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = sptm_gmmu_poc.m; sourceTree = "<group>"; };
+		7E0000000000000000000202 /* sptm_gmmu_poc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sptm_gmmu_poc.h; sourceTree = "<group>"; };
 		7E0000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7E0000000000000000000005 /* LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
 		7E0000000000000000000011 /* krw.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "krw/krw.m"; sourceTree = "<group>"; };
@@ -1584,6 +1587,8 @@
 			children = (
 				7E0000000000000000000002 /* Terminus.h */,
 				7E0000000000000000000003 /* Terminus.m */,
+				7E0000000000000000000201 /* sptm_gmmu_poc.m */,
+				7E0000000000000000000202 /* sptm_gmmu_poc.h */,
 				7E0000000000000000000004 /* Info.plist */,
 				7E0000000000000000000005 /* LICENSE.txt */,
 				7E0000000000000000000011 /* krw.m */,
@@ -2605,6 +2610,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7E0000000000000000000051 /* Terminus.m in Sources */,
+				7E0000000000000000000203 /* sptm_gmmu_poc.m in Sources */,
 				7E0000000000000000000052 /* krw.m in Sources */,
 				7E0000000000000000000053 /* krw_api.m in Sources */,
 				7E0000000000000000000054 /* hwx_layout.m in Sources */,
