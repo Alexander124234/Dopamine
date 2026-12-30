@@ -1,0 +1,38 @@
+{
+  "source": "https://theapplewiki.com/wiki/Keys:RaveB_24B119_(iPhone18,2)",
+  "fetched": "2026-12-30",
+  "tool": "ipsw download keys --device iPhone18,2 --build 24B119 --json (v3.1.764)",
+  "keys": {
+    "RaveB_24B119_(iPhone18,2)#2304##exclaveos": {
+      "filename": ["141-10120-237.dmg.aea"],
+      "key": ["eQmDkXyW37RDawcZq1ImmC/jQTzzY/aQhdazPem2LVg="]
+    },
+    "RaveB_24B119_(iPhone18,2)#2304##recoveryos": {
+      "filename": ["141-10697-238.dmg.aea"],
+      "key": ["BIGhbdnJqSSx4PdIIy97vGc2lVmTU/9g3QTPrKn9vHg="]
+    },
+    "RaveB_24B119_(iPhone18,2)#2304##rootfs": {
+      "filename": ["141-10103-215.dmg.aea"],
+      "key": ["l9kGR883d6deeXffL86D6o/zHhJYBJ/gkCd4BAD9GrA="]
+    },
+    "RaveB_24B119_(iPhone18,2)#2304##sepfirmware": {
+      "filename": ["sep-firmware.v54.RELEASE.im4p"],
+      "key": ["Unknown"],
+      "devkbag": ["4461a439a2f4b040e6b4f42f8bdec8e5eb9af9975f0a46850364ed029cc7c150ead87ba6876fa6a2770f898f15f6e18c"],
+      "iv": ["Unknown"],
+      "kbag": ["be3471606569532ff92324673e2526e60e8676945b9448d27e72a2d209c74ae78ff1b230eeafb8eb8279935e312058f1"]
+    },
+    "RaveB_24B119_(iPhone18,2)#2304##seppatches": {
+      "filename": ["sep-patches.v54.im4p"],
+      "key": ["Unknown"],
+      "devkbag": ["4f8fdba487f42fc8aad8a0f690c4e76de5e403fb7f4961aea405e6a99ee6ea4bb4759635e1bde7fc738c4b1ca298476d"],
+      "iv": ["Unknown"],
+      "kbag": ["630de9eb0a48ad463d19ae952f3674a4e7cfb747657fe8f03211d29d721e1cd7e1861f566ec49aac11050fae98c8da41"]
+    },
+    "RaveB_24B119_(iPhone18,2)#2304##systemos": {
+      "filename": ["141-10617-227.dmg.aea"],
+      "key": ["bIVhZhFrxwEPHSTyucwsX/d8aVnuMAun87VQvNKtvJk="]
+    }
+  },
+  "note": "No SPTM/TXM/iBoot/LLB keys are published for this build. SPTM and TXM im4p payloads carry no KBAG and are only LZFSE-compressed, so no key is needed to read them."
+}

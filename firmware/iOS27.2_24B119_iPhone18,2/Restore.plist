@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DeviceMap</key>
+	<array>
+		<dict>
+			<key>BDID</key>
+			<integer>14</integer>
+			<key>BoardConfig</key>
+			<string>v54ap</string>
+			<key>CPID</key>
+			<integer>33104</integer>
+			<key>Platform</key>
+			<string>t8150</string>
+			<key>SCEP</key>
+			<integer>0</integer>
+			<key>SDOM</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>ProductBuildVersion</key>
+	<string>24B119</string>
+	<key>ProductVersion</key>
+	<string>27.2</string>
+	<key>SupportedProductTypeIDs</key>
+	<dict>
+		<key>DFU</key>
+		<array>
+			<integer>234914128</integer>
+		</array>
+		<key>Recovery</key>
+		<array>
+			<integer>234914128</integer>
+		</array>
+	</dict>
+	<key>SupportedProductTypes</key>
+	<array>
+		<string>iPhone18,2</string>
+	</array>
+	<key>SystemRestoreImageFileSystems</key>
+	<dict>
+		<key>141-10103-215.dmg.aea</key>
+		<string>APFS</string>
+		<key>141-10697-238.dmg.aea</key>
+		<string>APFS</string>
+	</dict>
+</dict>
+</plist>
