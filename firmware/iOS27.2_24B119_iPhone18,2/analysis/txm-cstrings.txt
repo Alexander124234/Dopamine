@@ -1,0 +1,755 @@
+0x00000820 0xfffffff017004820 UUID
+0x00000825 0xfffffff017004825 profile does not have a UUID
+0x00000842 0xfffffff017004842 profile UUID is not a string
+0x0000085f 0xfffffff01700485f profile does not have a standard length UUID
+0x0000088c 0xfffffff01700488c fbe71da1-0834-4d49-9b41-d3fa7f9e4d4f
+0x000008b1 0xfffffff0170048b1 9c0fab7e-93cf-4d83-8340-9ea33b5846cc
+0x000008d6 0xfffffff0170048d6 d9d5fa63-7084-4346-bada-96e463ad1771
+0x000008fb 0xfffffff0170048fb c7854afa-6894-4864-8d3c-15f6ccc6728d
+0x00000920 0xfffffff017004920 3d2a1eea-d1f8-42ab-af5a-545ce51054a7
+0x00000945 0xfffffff017004945 85255e8b-352b-4d58-8e09-81203580f434
+0x0000096a 0xfffffff01700496a 8f327bd3-89e8-46e5-bcf5-72a260f6dd36
+0x0000098f 0xfffffff01700498f 8c9a3b2d-c2a3-47f5-b7fc-ae7bcdc79cbf
+0x000009b4 0xfffffff0170049b4 e09bc661-bd16-4be0-9800-5235640f3392
+0x000009d9 0xfffffff0170049d9 91c408d9-0fbe-44c4-aa74-37c7f734e159
+0x000009fe 0xfffffff0170049fe 2bd82cb4-9549-4f99-b578-506b4a05b00c
+0x00000a23 0xfffffff017004a23 b9e61602-b1a2-4b73-b0f9-54cc3fff4244
+0x00000a48 0xfffffff017004a48 d1576fca-f736-46eb-8ac5-d5b4db7503ac
+0x00000a6d 0xfffffff017004a6d 8ae887e0-8d30-448a-b10d-0312c5b71f05
+0x00000a92 0xfffffff017004a92 3d98340d-a43f-4263-8645-51937b4bffd0
+0x00000ab7 0xfffffff017004ab7 4a20c45a-2a99-4ad8-bdd2-c7ab4b0c1a8d
+0x00000adc 0xfffffff017004adc bee84af7-d2ca-44e9-992b-54db447d20fc
+0x00000b01 0xfffffff017004b01 294be08b-487f-4020-a986-011dbc7a4fc8
+0x00000b26 0xfffffff017004b26 65033b0b-6071-4ad2-8509-f8e087b74d5b
+0x00000b4b 0xfffffff017004b4b 48988f8b-9b77-4165-8eb1-038a0745dc87
+0x00000b70 0xfffffff017004b70 97b12f3c-1687-4883-93e0-f3ac1292a654
+0x00000b95 0xfffffff017004b95 09fcf192-750c-4a39-9a0e-cfe6faa82275
+0x00000bba 0xfffffff017004bba cbfd2102-86b1-4895-990f-dbaece4c63f2
+0x00000bdf 0xfffffff017004bdf 1cf29dc4-4f08-457d-b9a7-512c89f0e142
+0x00000c04 0xfffffff017004c04 2f319679-66b9-44cf-9cf0-723471de0db9
+0x00000c29 0xfffffff017004c29 adaea588-c074-4b87-b8ea-26cb685b3443
+0x00000c4e 0xfffffff017004c4e attempted to initialize boot-args again
+0x00000c76 0xfffffff017004c76 allowing executable comm-page mapping
+0x00000c9c 0xfffffff017004c9c page enforcement failed (%u | %u): (%p | %u) --> %u | 0x%016llX
+0x00000cdc 0xfffffff017004cdc disallowed executable debug mapping
+0x00000d00 0xfffffff017004d00 disallowed writable debug mapping due to developer mode
+0x00000d38 0xfffffff017004d38 com.apple.private.cs.debugger
+0x00000d56 0xfffffff017004d56 disallowed writable debug mapping due to address space
+0x00000d8d 0xfffffff017004d8d attempted to initialize ASID table again
+0x00000db6 0xfffffff017004db6 com.apple.oah.runtime_arm_internal
+0x00000dd9 0xfffffff017004dd9 com.apple.runtime_arm_internal
+0x00000df8 0xfffffff017004df8 %s: association spans outside of code limit
+0x00000e24 0xfffffff017004e24 %s: disallowed due to restricted execution mode
+0x00000e54 0xfffffff017004e54 %s: disallowed due to secure channel constraints
+0x00000e85 0xfffffff017004e85 dynamic-codesigning
+0x00000e99 0xfffffff017004e99 com.apple.developer.cs.allow-jit
+0x00000eba 0xfffffff017004eba disallowed non-debugger initiated debug mapping
+0x00000eea 0xfffffff017004eea research.com.apple.license-to-operate
+0x00000f10 0xfffffff017004f10 get-task-allow
+0x00000f1f 0xfffffff017004f1f attempted to initialize secure channel again
+0x00000f4c 0xfffffff017004f4c secure channel not supported on this platform
+0x00000f7a 0xfffffff017004f7a setup the shared page for the secure channel
+0x00000fa7 0xfffffff017004fa7 SecureChannel: SCRD | Magic: 0x%04X
+0x00000fcb 0xfffffff017004fcb SecureChannel: SCRD |  xART: %u
+0x00000feb 0xfffffff017004feb system SecureUI state: %u
+0x00001005 0xfffffff017005005 developer mode enabled due to system policy configuration
+0x0000103f 0xfffffff01700503f developer mode enabled due to PCC research build
+0x00001070 0xfffffff017005070 developer mode disabled due to PCC release build
+0x000010a1 0xfffffff0170050a1 developer mode disabled due to platform code strict policy
+0x000010dc 0xfffffff0170050dc developer mode enabled due to non-availability of xART
+0x00001113 0xfffffff017005113 developer mode enabled based on user configuration
+0x00001146 0xfffffff017005146 developer mode disabled based on user configuration
+0x0000117a 0xfffffff01700517a SecureChannel: Lockdown Mode | %u
+0x0000119c 0xfffffff01700519c SecureChannel: Demo Mode | %u
+0x000011ba 0xfffffff0170051ba SCVerifySignature for developer authorization: %u
+0x000011ec 0xfffffff0170051ec com.apple.PreBoard
+0x000011ff 0xfffffff0170051ff com.apple.springboard
+0x00001215 0xfffffff017005215 com.apple.darwin-init
+0x0000122b 0xfffffff01700522b com.apple.amfid
+0x0000123b 0xfffffff01700523b security boot mode without SEP load: %u
+0x00001263 0xfffffff017005263 build variant: %s
+0x00001275 0xfffffff017005275 fusing: 0x%08X
+0x00001284 0xfffffff017005284 virtualized: %u
+0x00001294 0xfffffff017005294 build type: %u
+0x000012a3 0xfffffff0170052a3 device type: %u
+0x000012b3 0xfffffff0170052b3 research configuration: %u
+0x000012ce 0xfffffff0170052ce extended research configuration: %u
+0x000012f2 0xfffffff0170052f2 entered lockdown mode for the read-only system policy
+0x00001328 0xfffffff017005328 unable to decelerate entitlements: %u
+0x0000134e 0xfffffff01700534e %s: unable to evaluate for acceleration: %d
+0x0000137a 0xfffffff01700537a %s: unable to accelerate entitlements: %d
+0x000013a4 0xfffffff0170053a4 %s: entitlements not marked as accelerated
+0x000013cf 0xfffffff0170053cf com.apple.private.enable-swift-playgrounds-validation
+0x00001405 0xfffffff017005405 com.apple.private.amfi.can-load-cdhash
+0x0000142c 0xfffffff01700542c unassignable system policy: %u
+0x0000144b 0xfffffff01700544b platform code only policy: %u
+0x00001469 0xfffffff017005469 restricted execution mode support: %u
+0x0000148f 0xfffffff01700548f attempted to initialize logging again
+0x000014b5 0xfffffff0170054b5 setup logging: %u bytes (%u | %u)
+0x000014d7 0xfffffff0170054d7 TXM [Log]: 
+0x000014e3 0xfffffff0170054e3 TXM [Log]: error adding log for this slot: %d
+0x00001511 0xfffffff017005511 disallowed loading ERM trust cache on the system
+0x00001542 0xfffffff017005542 com.apple.private.pmap.load-trust-cache
+0x0000156a 0xfffffff01700556a com.apple.private.unload-trust-cache
+0x0000158f 0xfffffff01700558f missing trust cache range from device tree
+0x000015ba 0xfffffff0170055ba trust cache range is 0 length
+0x000015d8 0xfffffff0170055d8 failed to load external trust cache module: %u
+0x00001607 0xfffffff017005607 loaded external trust cache modules: %u/%u
+0x00001632 0xfffffff017005632 personalized.engineering-root
+0x00001650 0xfffffff017005650 personalized.pdi
+0x00001661 0xfffffff017005661 personalized.ddi
+0x00001672 0xfffffff017005672 personalized.cryptex-research
+0x00001690 0xfffffff017005690 global.ota-update-brain
+0x000016a8 0xfffffff0170056a8 global.bootability-brain
+0x000016c1 0xfffffff0170056c1 cryptex1.boot.os
+0x000016d2 0xfffffff0170056d2 cryptex1.boot.app
+0x000016e4 0xfffffff0170056e4 cryptex1.preboot.app
+0x000016f9 0xfffffff0170056f9 global.pdi
+0x00001704 0xfffffff017005704 personalized.mobile-asset-brain
+0x00001724 0xfffffff017005724 cryptex1.safari-downlevel
+0x0000173e 0xfffffff01700573e cryptex1.preboot.os
+0x00001752 0xfffffff017005752 personalized.supplemental-persistent
+0x00001777 0xfffffff017005777 personalized.supplemental-ephemeral
+0x0000179b 0xfffffff01700579b cryptex1.generic
+0x000017ac 0xfffffff0170057ac cryptex1.generic.supplemental
+0x000017ca 0xfffffff0170057ca personalized.mobile-asset-code
+0x000017e9 0xfffffff0170057e9 personalized.cryptex1.update-brain
+0x0000180c 0xfffffff01700580c cryptex1.boot.rosetta
+0x00001822 0xfffffff017005822 attempted to initialize boot memory again
+0x0000184c 0xfffffff01700584c system supports DIT feature
+0x00001868 0xfffffff017005868 unsupported device type: %u
+0x00001884 0xfffffff017005884 resolved system platform identity: %u
+0x000018aa 0xfffffff0170058aa denying security-research-device configuration: %u | %u
+0x000018e2 0xfffffff0170058e2 txm.iphoneos.release.TrustedExecutionMonitor_Guarded-217.0.2
+0x0000191f 0xfffffff01700591f fatal abort condition issued from liblibc
+0x00001949 0xfffffff017005949 trapped due to a sanitizer runtime violation: %d | %p
+0x0000197f 0xfffffff01700597f [code: 0x%08X | %u]
+0x00001993 0xfffffff017005993 TXM [Panic]: 
+0x000019a1 0xfffffff0170059a1 Exception occurred at pc: 0x%016llx, lr: 0x%016llx
+  x0:  0x%016llx  x1:  0x%016llx  x2:  0x%016llx  x3:  0x%016llx
+  x4:  0x%016llx  x5:  0x%016llx  x6:  0x%016llx  x7:  0x%016llx
+  x8:  0x%016llx  x9:  0x%016llx  x10: 0x%016llx  x11: 0x%016llx
+  x12: 0x%016llx  x13: 0x%016llx  x14: 0x%016llx  x15: 0x%016llx
+  x16: 0x%016llx  x17: 0x%016llx  x18: 0x%016llx  x19: 0x%016llx
+  x20: 0x%016llx  x21: 0x%016llx  x22: 0x%016llx  x23: 0x%016llx
+  x24: 0x%016llx  x25: 0x%016llx  x26: 0x%016llx  x27: 0x%016llx
+  x28: 0x%016llx  fp:  0x%016llx  lr:  0x%016llx  sp:  0x%016llx
+  pc:  0x%016llx  cpsr:0x%08llx          esr: 0x%016llx  far: 0x%016llx
+
+0x00001c25 0xfffffff017005c25 setup device tree range
+0x00001c3d 0xfffffff017005c3d /chosen
+0x00001c45 0xfffffff017005c45 debug-enabled
+0x00001c53 0xfffffff017005c53 unable to find debug-enabled property in /chosen
+0x00001c84 0xfffffff017005c84 invalid length for debug-enabled property: %u
+0x00001cb2 0xfffffff017005cb2 esdm-fuses
+0x00001cbd 0xfffffff017005cbd unable to find esdm-fuses property in /chosen
+0x00001ceb 0xfffffff017005ceb invalid length for esdm-fuses property: %u
+0x00001d16 0xfffffff017005d16 acquired valid /chosen/esdm-fuses node: %u
+0x00001d41 0xfffffff017005d41 PlatformCode-Strict
+0x00001d55 0xfffffff017005d55 model
+0x00001d5b 0xfffffff017005d5b unable to find /model property in device-tree
+0x00001d89 0xfffffff017005d89 iPad
+0x00001d8e 0xfffffff017005d8e chip-id
+0x00001d96 0xfffffff017005d96 unable to find chip-id property in /chosen
+0x00001dc1 0xfffffff017005dc1 invalid length for chip-id property: %u
+0x00001de9 0xfffffff017005de9 darwinos-security-environment
+0x00001e07 0xfffffff017005e07 invalid length for darwinos-security-environment property: %u
+0x00001e45 0xfffffff017005e45 darwinOS variant from device tree: %u
+0x00001e6b 0xfffffff017005e6b cs-system-policy
+0x00001e7c 0xfffffff017005e7c unable to find cs-system-policy property in /chosen
+0x00001eb0 0xfffffff017005eb0 missing data for cs-system-policy property
+0x00001edb 0xfffffff017005edb cs-system-policy property is not a NULL terminated string
+0x00001f15 0xfffffff017005f15 security-mode-change-enable
+0x00001f31 0xfffffff017005f31 invalid length for security-mode-change-enable property: %u
+0x00001f6d 0xfffffff017005f6d security boot mode environment: %u
+0x00001f90 0xfffffff017005f90 amfi-only-platform-code
+0x00001fa8 0xfffffff017005fa8 unable to find amfi-only-platform-code property in /chosen
+0x00001fe3 0xfffffff017005fe3 invalid length for amfi-only-platform-code property: %u
+0x0000201b 0xfffffff01700601b research-enabled
+0x0000202c 0xfffffff01700602c unable to find research-enabled property in /chosen
+0x00002060 0xfffffff017006060 invalid length for research-enabled property: %u
+0x00002091 0xfffffff017006091 sec-research-device-erm-enabled
+0x000020b1 0xfffffff0170060b1 unable to find research ERM property in /chosen
+0x000020e1 0xfffffff0170060e1 invalid length for ERM property: %u
+0x00002105 0xfffffff017006105 /defaults
+0x0000210f 0xfffffff01700610f vmm-present
+0x0000211b 0xfffffff01700611b unable to find vmm-present property in /defaults
+0x0000214c 0xfffffff01700614c invalid length for vmm-present property: %u
+0x00002178 0xfffffff017006178 sepfw-load-at-boot
+0x0000218b 0xfffffff01700618b unable to find sepfw-load-at-boot property in /chosen
+0x000021c1 0xfffffff0170061c1 invalid length for sepfw-load-at-boot property: %u
+0x000021f4 0xfffffff0170061f4 system is configured to not start the SEP at system boot
+0x0000222d 0xfffffff01700622d sepfw-never-boot
+0x0000223e 0xfffffff01700623e unable to find sepfw-never-boot property in /chosen
+0x00002272 0xfffffff017006272 invalid length for sepfw-never-boot property: %u
+0x000022a3 0xfffffff0170062a3 system is configured never to boot SEP
+0x000022ca 0xfffffff0170062ca osenvironment
+0x000022d8 0xfffffff0170062d8 unable to find osenvironment property in /chosen
+0x00002309 0xfffffff017006309 device-recovery
+0x00002319 0xfffffff017006319 system is booted in device recovery environment
+0x00002349 0xfffffff017006349 resolving to internal device variant due to fusing state
+0x00002382 0xfffffff017006382 /chosen/memory-map
+0x00002395 0xfffffff017006395 unable to find /chosen/memory-map in device tree
+0x000023c6 0xfffffff0170063c6 TrustCache
+0x000023d1 0xfffffff0170063d1 unable to find TrustCache property in /chosen/memory-map
+0x0000240a 0xfffffff01700640a invalid length for TrustCache property: %u
+0x00002435 0xfffffff017006435 /chosen/iBoot
+0x00002443 0xfffffff017006443 unable to find /chosen/iBoot in device tree
+0x0000246f 0xfffffff01700646f iboot-build-variant
+0x00002483 0xfffffff017006483 unable to find iboot-build-variant property in /chosen/iBoot
+0x000024c0 0xfffffff0170064c0 missing data for iboot-build-variant property
+0x000024ee 0xfffffff0170064ee development
+0x000024fa 0xfffffff0170064fa debug
+0x00002500 0xfffffff017006500 /product
+0x00002509 0xfffffff017006509 udid-version
+0x00002516 0xfffffff017006516 unable to find udid-version property in /product
+0x00002547 0xfffffff017006547 invalid length for udid-version property: %u
+0x00002574 0xfffffff017006574 unsupported UniqueDeviceID version: %u
+0x0000259b 0xfffffff01700659b unique-chip-id
+0x000025aa 0xfffffff0170065aa unable to find unique-chip-id property in /chosen
+0x000025dc 0xfffffff0170065dc invalid length for unique-chip-id property: %u
+0x0000260b 0xfffffff01700660b %08X-%016llX
+0x00002618 0xfffffff017006618 successfully queried the UniqueDeviceIDv2 from the device tree
+0x00002657 0xfffffff017006657 invalid return from snprintf for UniqueDeviceIDv2: %d
+0x0000268d 0xfffffff01700668d unique-device-id-string
+0x000026a5 0xfffffff0170066a5 unable to find unique-device-id-string property in /chosen
+0x000026e0 0xfffffff0170066e0 invalid length for for UniqueDeviceIDv3: %u
+0x0000270c 0xfffffff01700670c denying executable mapping as the kernel has panicked
+0x00002742 0xfffffff017006742 completed security boot mode: %u
+0x00002763 0xfffffff017006763 system does not support restricted execution mode
+0x00002795 0xfffffff017006795 successfully enabled restricted execution mode
+0x000027c4 0xfffffff0170067c4 image4 dispatch: handler: %llu
+0x000027e3 0xfffffff0170067e3 image4 dispatch: input size: %llu | %lu
+0x0000280b 0xfffffff01700680b image4 dispatch: pin root not supported on this variant
+0x00002843 0xfffffff017006843 image4 dispatch: evaluate trust not supported on this variant
+0x00002884 0xfffffff017006884 TXM [Panic]: provided stack is not page-aligned
+0x000028b4 0xfffffff0170068b4 TXM [Panic]: provided thread stack is already in use
+0x000028e9 0xfffffff0170068e9 TXM [Panic]: provided thread stack cannot be resumed
+0x0000291e 0xfffffff01700691e Assertion failed: %s, function %s, file %s, line %d.
+
+0x00002954 0xfffffff017006954 (null)
+0x0000295b 0xfffffff01700695b fmt->flags & FLAG_HAS_PRECISION
+0x0000297b 0xfffffff01700697b src/libc/stdio/format.c
+0x00002993 0xfffffff017006993 write_integer
+0x000029a1 0xfffffff0170069a1 0123456789abcdef
+0x000029b2 0xfffffff0170069b2 0123456789ABCDEF
+0x000029c3 0xfffffff0170069c3 unknown scanf conversion
+0x000029dc 0xfffffff0170069dc Security assertion failed: %s, function %s, file %s, line %d.
+
+0x00002a1b 0xfffffff017006a1b (len) <= (dstlen)
+0x00002a2d 0xfffffff017006a2d __vsnprintf_chk
+0x00002a3d 0xfffffff017006a3d src/libc/stdio/vsnprintf.c
+0x00002a58 0xfffffff017006a58 __memcpy_chk
+0x00002a65 0xfffffff017006a65 src/libc/string/memcpy.c
+0x00002a7e 0xfffffff017006a7e __memmove_chk
+0x00002a8c 0xfffffff017006a8c src/libc/string/memmove.c
+0x00002aa6 0xfffffff017006aa6 __memset_chk
+0x00002ab3 0xfffffff017006ab3 src/libc/string/memset.c
+0x00002acc 0xfffffff017006acc (smax) <= (obj_size)
+0x00002ae1 0xfffffff017006ae1 __memset_s_chk
+0x00002af0 0xfffffff017006af0 src/libc/string/memset_s.c
+0x00002b0b 0xfffffff017006b0b __strlcpy_chk
+0x00002b19 0xfffffff017006b19 src/libc/string/strlcpy.c
+0x00002b33 0xfffffff017006b33 (!cpylen && !cpylen) || (cpylen == ~((size_t)0)) || !((uintptr_t)src < (uintptr_t)dst + cpylen && (uintptr_t)dst < (uintptr_t)src + cpylen)
+0x00002bbf 0xfffffff017006bbf stack check fail
+0x00002bd0 0xfffffff017006bd0 [entitlements: %u] CEContextInitWithType: %d
+0x00002bfd 0xfffffff017006bfd failed CTAmfiInitializeContextWithOptions: %d
+0x00002c2b 0xfffffff017006c2b failed CTAmfiVerifyCMS: %d
+0x00002c46 0xfffffff017006c46 failed CTAmfiVerifyCertificateChain: %d
+0x00002c6e 0xfffffff017006c6e [profile] CEContextInitWithType: %d
+0x00002c92 0xfffffff017006c92 com.apple.developer.web-browser-engine.host
+0x00002cbe 0xfffffff017006cbe com.apple.developer.web-browser-engine.webcontent
+0x00002cf0 0xfffffff017006cf0 TeamIdentifier
+0x00002cff 0xfffffff017006cff DeveloperCertificates
+0x00002d15 0xfffffff017006d15 HW8W63F6SA
+0x00002d20 0xfffffff017006d20 859WDYTPW2
+0x00002d2b 0xfffffff017006d2b BDFWW8L6QE
+0x00002d36 0xfffffff017006d36 8HPC9RB4KE
+0x00002d41 0xfffffff017006d41 B32K2C2Y92
+0x00002d4c 0xfffffff017006d4c DK9N2M2GK6
+0x00002d57 0xfffffff017006d57 CTL9M94Q8X
+0x00002d62 0xfffffff017006d62 64UH4UY526
+0x00002d6d 0xfffffff017006d6d 5YE77W7KK6
+0x00002d78 0xfffffff017006d78 J7YC8MX52C
+0x00002d83 0xfffffff017006d83 J465JVPK26
+0x00002d8e 0xfffffff017006d8e 5L582GG73E
+0x00002d99 0xfffffff017006d99 243LU875E5
+0x00002da4 0xfffffff017006da4 9JA89QQLNQ
+0x00002daf 0xfffffff017006daf 4GDX6FKXZ3
+0x00002dba 0xfffffff017006dba XPSUQMMH5W
+0x00002dc5 0xfffffff017006dc5 WWDCDEMO14
+0x00002dd0 0xfffffff017006dd0 C294W6Q7VB
+0x00002ddb 0xfffffff017006ddb ZL6BUSYGB3
+0x00002de6 0xfffffff017006de6 9B9BMM756K
+0x00002df1 0xfffffff017006df1 59GAB85EFG
+0x00002dfc 0xfffffff017006dfc DUMMYTEAM
+0x00002e06 0xfffffff017006e06 Developer
+0x00002e10 0xfffffff017006e10 TestFlight
+0x00002e1b 0xfffffff017006e1b Universal
+0x00002e25 0xfffffff017006e25 DemoMode
+0x00002e2e 0xfffffff017006e2e InternalBuild
+0x00002e3c 0xfffffff017006e3c NoExecute
+0x00002e46 0xfffffff017006e46 [%s] removing apple-internal capability
+0x00002e6e 0xfffffff017006e6e [%s] unknown apple-internal team
+0x00002e8f 0xfffffff017006e8f /private/var/containers/Bundle/
+0x00002eaf 0xfffffff017006eaf ProvisionedDevices
+0x00002ec2 0xfffffff017006ec2 AppleInternalProfile
+0x00002ed7 0xfffffff017006ed7 beta-reports-active
+0x00002eeb 0xfffffff017006eeb ProvisionsAllDevices
+0x00002f00 0xfffffff017006f00 Entitlements
+0x00002f0d 0xfffffff017006f0d AppAudience
+0x00002f19 0xfffffff017006f19 LOCALSPKEY
+0x00002f24 0xfffffff017006f24 com.apple.private.oop-jit.loader
+0x00002f45 0xfffffff017006f45 com.apple.private.oop-jit.runner
+0x00002f66 0xfffffff017006f66 com.apple.private.security-research-device.extended-research-mode
+0x00002fa8 0xfffffff017006fa8 com.apple.private.security-research-device
+0x00002fd3 0xfffffff017006fd3 task_for_pid-allow
+0x00002fe6 0xfffffff017006fe6 com.apple.system-task-ports
+0x00003002 0xfffffff017007002 com.apple.system-task-ports.control
+0x00003026 0xfffffff017007026 com.apple.system-task-ports.token.control
+0x00003050 0xfffffff017007050 previews
+0x00003059 0xfffffff017007059 ml-compiler
+0x00003065 0xfffffff017007065 com.apple.private.amfi.can-execute-cdhash
+0x0000308f 0xfffffff01700708f com.apple.developer.swift-playgrounds-app.development-build
+0x000030cb 0xfffffff0170070cb com.apple.security.get-task-allow
+0x000030ed 0xfffffff0170070ed 	`�He
+0x000030f9 0xfffffff0170070f9 +
+0x00003101 0xfffffff017007101 	`�He
+0x0000310d 0xfffffff01700710d 	`�He
+0x00003119 0xfffffff017007119 	`�He
+0x00003125 0xfffffff017007125 alloc ws
+0x0000312e 0xfffffff01700712e free ws
+0x00003136 0xfffffff017007136 Bad tailq head %p first->prev != head @%d
+0x00003160 0xfffffff017007160 DeviceTree overflow: %p, size %#zx
+0x00003183 0xfffffff017007183 Device tree pointer outside of device tree region: pointer %p, region [0x%lx, 0x%lx]
+0x000031d8 0xfffffff0170071d8 name
+0x000031dd 0xfffffff0170071dd Device tree property overflow: prop %p, length 0x%x
+0x00003211 0xfffffff017007211 CHIP_AP_PDI_SHA2_384
+0x00003226 0xfffffff017007226 CHIP_CRYPTEX1_MOBILE_ASSET_CODE_INSTALL_AP
+0x00003251 0xfffffff017007251 Cryptex1 mobile asset code install [AP host]
+0x0000327e 0xfffffff01700727e chained manifest hash
+0x00003294 0xfffffff017007294 CHIP_AP_SHA2_384
+0x000032a5 0xfffffff0170072a5 CHIP_AP_SOFTWARE_FF00
+0x000032bb 0xfffffff0170072bb AP [software ff00]
+0x000032ce 0xfffffff0170072ce CHIP_CRYPTEX1_BOOT_AP_VERIFICATION
+0x000032f1 0xfffffff0170072f1 Cryptex1 boot verification [AP host]
+0x00003316 0xfffffff017007316 CHIP_AP_SOFTWARE_FF01
+0x0000332c 0xfffffff01700732c AP [software ff01]
+0x0000333f 0xfffffff01700733f CHIP_CRYPTEX1_MOBILE_ASSET_CODE_LOAD_AP
+0x00003367 0xfffffff017007367 Cryptex1 mobile asset code load [AP host]
+0x00003391 0xfffffff017007391 CHIP_AP_SOFTWARE_FF06
+0x000033a7 0xfffffff0170073a7 AP [software ff06]
+0x000033ba 0xfffffff0170073ba CHIP_CRYPTEX1_GENERIC_AP
+0x000033d3 0xfffffff0170073d3 Cryptex1 generic content [AP host]
+0x000033f6 0xfffffff0170073f6 CHIP_VMA2
+0x00003400 0xfffffff017007400 CHIP_CRYPTEX1_BOOT_VMA2_VERIFICATION
+0x00003425 0xfffffff017007425 Cryptex1 boot verification [VMA2 host]
+0x0000344c 0xfffffff01700744c CHIP_VMA2_CLONE
+0x0000345c 0xfffffff01700745c CHIP_CRYPTEX1_ASSET_BRAIN_AP
+0x00003479 0xfffffff017007479 Cryptex1 asset brain [AP host]
+0x00003498 0xfffffff017007498 CHIP_CRYPTEX1_BOOT_AP
+0x000034ae 0xfffffff0170074ae Cryptex1 boot [AP host]
+0x000034c6 0xfffffff0170074c6 panic: bogus digest length: %lu
+0x000034e6 0xfffffff0170074e6 null
+0x000034eb 0xfffffff0170074eb CHIP_VMA3
+0x000034f5 0xfffffff0170074f5 %s
+0x000034f8 0xfffffff0170074f8 panic: failed to boot expert: %d
+0x00003519 0xfffffff017007519 libimage4
+0x00003523 0xfffffff017007523 CHIP_CRYPTEX1_BOOT_VMA2
+0x0000353b 0xfffffff01700753b Cryptex1 boot [vma2 host]
+0x00003555 0xfffffff017007555 CHIP_CRYPTEX1_BOOT_VMA2_CLONE
+0x00003573 0xfffffff017007573 Cryptex1 boot [vma2 host clone]
+0x00003593 0xfffffff017007593 panic: should never be called
+0x000035b1 0xfffffff0170075b1 set specialist
+0x000035c0 0xfffffff0170075c0 generic
+0x000035c8 0xfffffff0170075c8 panic: unreachable case: %s = 0x%llx
+0x000035ed 0xfffffff0170075ed p->p_type->pt_switchable
+0x00003606 0xfffffff017007606 panic: failed to query expert: expert = %s, p = %s, fourcc = %s, code = %llu: %d
+0x00003657 0xfffffff017007657 panic: failed to read property: %s: %d
+0x0000367e 0xfffffff01700767e non-executable privilege level
+0x0000369d 0xfffffff01700769d secureboot key scheme
+0x000036b3 0xfffffff0170076b3 cryptex1 key scheme
+0x000036c7 0xfffffff0170076c7 virtual machine monitor present
+0x000036e7 0xfffffff0170076e7 use AVP secure boot
+0x000036fc 0xfffffff0170076fc panic: writing anti-replay state not supported in this environment
+0x0000373f 0xfffffff01700773f default
+0x00003749 0xfffffff017007749 panic
+0x00003751 0xfffffff017007751 panic: nonce slot prefix overflow: actual = %lu, expected <= %lu
+0x00003792 0xfffffff017007792 magazine[%s]: failed to query boot manifest hash: %d
+0x000037c7 0xfffffff0170077c7 panic: failed to query mix-n-match policy: %d
+0x000037f5 0xfffffff0170077f5 panic: optional not set
+0x0000380d 0xfffffff01700780d magazine[%s]: failed to query storage for nonce magazine: %d
+0x0000384a 0xfffffff01700784a magazine[%s]: magazine data too small for version: actual = %lu, expected >= %lu
+0x0000389b 0xfffffff01700789b magazine[%s]: future magazine is bogus: version = %u, actual = %lu, expected >= %lu
+0x000038ef 0xfffffff0170078ef magazine[%s]: magazine data has incorrect length: version = %u, actual = %lu, expected = %lu
+0x0000394c 0xfffffff01700794c magazine[%s]: magazine data has invalid manifest hash length: actual = %u, expected <= %lu
+0x000039a7 0xfffffff0170079a7 magazine[%s]: failed to read nonce slot data: %d
+0x000039d8 0xfffffff0170079d8 magazine[%s]: invalid nonce slot data: %d
+0x00003a03 0xfffffff017007a03 %s%s
+0x00003a08 0xfffffff017007a08 panic: error not set to valid posix code: %d
+0x00003a35 0xfffffff017007a35 slot[%s]: slot data too small for slot version: actual = %lu, expected >= %lu
+0x00003a83 0xfffffff017007a83 slot[%s]: future slot is bogus: version = %u, actual = %lu, expected >= %lu
+0x00003acf 0xfffffff017007acf slot[%s]: slot data has incorrect length: version = %u, actual = %lu, expected = %lu
+0x00003b24 0xfffffff017007b24 failed to derive nonce digest: nonce = %s: %d
+0x00003b52 0xfffffff017007b52 cryptex1 boot nonce
+0x00003b66 0xfffffff017007b66 cryptex1 product class
+0x00003b7d 0xfffffff017007b7d cryptex1 boot nonce hash
+0x00003b96 0xfffffff017007b96 wrap
+0x00003b9b 0xfffffff017007b9b extended security domain
+0x00003bb4 0xfffffff017007bb4 CHIP_CRYPTEX1_MOBILE_ASSET_DFU_VMA2
+0x00003bd8 0xfffffff017007bd8 Cryptex1 mobile asset [VMA2 host]
+0x00003bfa 0xfffffff017007bfa secureboot certificate format
+0x00003c18 0xfffffff017007c18 cryptex1 certificate format
+0x00003c34 0xfffffff017007c34 cryptex1 chip identifier
+0x00003c4d 0xfffffff017007c4d nonce domain
+0x00003c5a 0xfffffff017007c5a research mode
+0x00003c68 0xfffffff017007c68 cryptex1 chip subtype
+0x00003c7e 0xfffffff017007c7e cryptex1 chip type
+0x00003c91 0xfffffff017007c91 long os version
+0x00003ca1 0xfffffff017007ca1 boot uuid
+0x00003cab 0xfffffff017007cab boot manifest hash
+0x00003cbe 0xfffffff017007cbe CHIP_CRYPTEX1_MOBILE_ASSET_DFU_AP
+0x00003ce0 0xfffffff017007ce0 Cryptex1 mobile asset [AP host]
+0x00003d00 0xfffffff017007d00 certificate production status
+0x00003d1e 0xfffffff017007d1e certificate security mode
+0x00003d38 0xfffffff017007d38 effective production status
+0x00003d54 0xfffffff017007d54 failed to set release type: %d
+0x00003d73 0xfffffff017007d73 trap input has unexpected length: actual = %lu, expected = %lu, trap = 0x%llx: %d
+0x00003dc5 0xfffffff017007dc5 no slot for handle: %llx: %d
+0x00003de2 0xfffffff017007de2 slot[%s]: caller not entitled to roll nonce: %d
+0x00003e12 0xfffffff017007e12 failed to set boot uuid: %d
+0x00003e2e 0xfffffff017007e2e effective security mode
+0x00003e46 0xfffffff017007e46 panic: illegal nonce descriptor configuration
+0x00003e74 0xfffffff017007e74 magazine pseudo-descriptor
+0x00003e8f 0xfffffff017007e8f CHIP_CRYPTEX1_MOBILE_ASSET_VMA2
+0x00003eaf 0xfffffff017007eaf pdi nonce hash
+0x00003ebe 0xfffffff017007ebe CHIP_CRYPTEX1_MOBILE_ASSET_AP
+0x00003edc 0xfffffff017007edc personalized disk image
+0x00003ef4 0xfffffff017007ef4 com.apple.private.img4.nonce.pdi
+0x00003f15 0xfffffff017007f15 srdp cryptex
+0x00003f22 0xfffffff017007f22 com.apple.private.img4.nonce.cryptex
+0x00003f47 0xfffffff017007f47 developer disk image
+0x00003f5c 0xfffffff017007f5c com.apple.private.img4.nonce.ddi
+0x00003f7d 0xfffffff017007f7d cryptex1 boot
+0x00003f8b 0xfffffff017007f8b com.apple.private.img4.nonce.cryptex1.boot
+0x00003fb6 0xfffffff017007fb6 cryptex1 asset brain
+0x00003fcb 0xfffffff017007fcb com.apple.private.img4.nonce.cryptex1.asset
+0x00003ff7 0xfffffff017007ff7 cryptex1 generic
+0x00004008 0xfffffff017008008 com.apple.private.img4.nonce.cryptex1.generic
+0x00004036 0xfffffff017008036 cryptex1 simulator
+0x00004049 0xfffffff017008049 com.apple.private.img4.nonce.cryptex1.simulator
+0x00004079 0xfffffff017008079 cryptex1 mobile asset dfu
+0x00004093 0xfffffff017008093 com.apple.private.image4.nonce.propose.mobile-asset
+0x000040c7 0xfffffff0170080c7 cryptex1 generic ephemeral
+0x000040e2 0xfffffff0170080e2 cryptex1 generic erm
+0x000040f7 0xfffffff0170080f7 com.apple.private.img4.nonce.cryptex1.generic.erm
+0x00004129 0xfffffff017008129 cryptex1 mobile asset code install
+0x0000414c 0xfffffff01700814c com.apple.private.img4.nonce.cryptex1.mobile-asset.code-install
+0x0000418c 0xfffffff01700818c cryptex1 mobile asset code load
+0x000041ac 0xfffffff0170081ac com.apple.private.img4.nonce.cryptex1.mobile-asset.code-load
+0x000041e9 0xfffffff0170081e9 slot[%s]: failed to query production fuse: %d
+0x00004217 0xfffffff017008217 slot[%s]: failed to query research fuse: %d
+0x00004243 0xfffffff017008243 allow mix-n-match
+0x00004255 0xfffffff017008255 boot nonce hash
+0x00004265 0xfffffff017008265 board identifier
+0x00004276 0xfffffff017008276 set release type
+0x00004287 0xfffffff017008287 set boot uuid
+0x00004295 0xfffffff017008295 lock entry lock
+0x000042a5 0xfffffff0170082a5 unlock entry lock
+0x000042b7 0xfffffff0170082b7 lock subsystem lock
+0x000042cb 0xfffffff0170082cb unlock subsystem lock
+0x000042e1 0xfffffff0170082e1 Trusted Execution Monitor
+0x000042fb 0xfffffff0170082fb /chosen/manifest-properties
+0x00004317 0xfffffff017008317 /chosen/asmb
+0x00004324 0xfffffff017008324 panic: failed to get chosen node: %d
+0x00004349 0xfffffff017008349 panic: failed to get product node: %d
+0x0000436f 0xfffffff01700836f panic: failed to get defaults node: %d
+0x00004396 0xfffffff017008396 panic: failed to get manifest properties: %d
+0x000043c3 0xfffffff0170083c3 40A0DDD2-77F8-4392-B4A3-1E7304206516:krn.
+0x000043ed 0xfffffff0170083ed %s: %s
+0x000043f4 0xfffffff0170083f4 %6s  %-36s : 0x%llx
+0x00004408 0xfffffff017008408 asmb
+0x0000440d 0xfffffff01700840d md
+0x00004410 0xfffffff017008410 lp-smb0
+0x00004418 0xfffffff017008418 lp-smb1
+0x00004420 0xfffffff017008420 panic: invalid secure boot state: %#x
+0x00004446 0xfffffff017008446 use-ddi-secure-boot
+0x0000445a 0xfffffff01700845a allow-ecid-mismatch
+0x0000446e 0xfffffff01700846e uses-avp-root-ca
+0x0000447f 0xfffffff01700847f tx monitor has no boot nonce: %d
+0x000044a0 0xfffffff0170084a0 magazine[%s]: could not find nonce slot: chip = %s, domain = 0x%x: %d
+0x000044e6 0xfffffff0170084e6 magazine[%s]: failed to get nonce: %d
+0x0000450c 0xfffffff01700850c kernel supervisor has no boot nonce: %d
+0x00004534 0xfffffff017008534 magazine[%s]: cannot entangle nonce; cleartext inconsistent: %d
+0x00004574 0xfffffff017008574 certificate-production-status
+0x00004592 0xfffffff017008592 certificate-security-mode
+0x000045ac 0xfffffff0170085ac effective-production-status-ap
+0x000045cb 0xfffffff0170085cb effective-security-mode-ap
+0x000045e6 0xfffffff0170085e6 mix-n-match-prevention-status
+0x00004604 0xfffffff017008604 internal-use-only-unit
+0x0000461b 0xfffffff01700861b engineering-use-only-unit
+0x00004635 0xfffffff017008635 factory-prerelease-global-trust
+0x00004655 0xfffffff017008655 panic: illegal %s property: %s
+0x00004674 0xfffffff017008674 chip-epoch
+0x0000467f 0xfffffff01700867f board-id
+0x00004688 0xfffffff017008688 security-domain
+0x00004698 0xfffffff017008698 cryptex1-product-class
+0x000046af 0xfffffff0170086af pqc-validation-flags
+0x000046c4 0xfffffff0170086c4 boot-manifest-hash
+0x000046d7 0xfffffff0170086d7 apfs-preboot-uuid
+0x000046e9 0xfffffff0170086e9 lp-spih
+0x000046f1 0xfffffff0170086f1 failed to copy kcinstall nonce hash: %d
+0x00004719 0xfffffff017008719 magazine[%s]: failed to compute nonce digest for sideload chip: %s: %d
+0x00004760 0xfffffff017008760 no boot uuid set
+0x00004771 0xfffffff017008771 secureboot-certificate-format
+0x0000478f 0xfffffff01700878f cryptex1-certificate-format
+0x000047ab 0xfffffff0170087ab secureboot-key-scheme
+0x000047c1 0xfffffff0170087c1 cryptex1-key-scheme
+0x000047d5 0xfffffff0170087d5 love
+0x000047da 0xfffffff0170087da failed to read from boot manifest: p = %s, name = %s: %d
+0x00004813 0xfffffff017008813 panic: integer cast overflow: v = %s, actual = %llu, expected <= %llu
+0x00004859 0xfffffff017008859 i
+0x0000485b 0xfffffff01700885b boot nonce
+0x00004866 0xfffffff017008866 certificate epoch
+0x00004878 0xfffffff017008878 chip identifier
+0x00004888 0xfffffff017008888 CHIP_AP_SRDP
+0x00004895 0xfffffff017008895 object digest
+0x000048a3 0xfffffff0170088a3 unique chip identifier
+0x000048ba 0xfffffff0170088ba CHIP_CRYPTEX1_BOOT_VMA2_CLONE_VERIFICATION
+0x000048e5 0xfffffff0170088e5 Cryptex1 boot verification [VMA2 clone host]
+0x00004912 0xfffffff017008912 cryptex1 live nonce hash
+0x0000492b 0xfffffff01700892b security domain
+0x0000493b 0xfffffff01700893b universal device identifier
+0x00004957 0xfffffff017008957 panic: iteration underflow: idx = 0x%lx, %ld
+0x00004984 0xfffffff017008984 panic: iteration overflow: idx = 0x%lx, %lu
+0x000049b0 0xfffffff0170089b0 panic: illegal chip definition: provided static decode implementation: %s
+0x000049fa 0xfffffff0170089fa panic: illegal chip definition: invalid manifest type for dynamic selection: %s
+0x00004a4a 0xfffffff017008a4a x509
+0x00004a4f 0xfffffff017008a4f rsa4096
+0x00004a57 0xfffffff017008a57 panic: illegal chip definition: no dynamic decode implementation: %s | %d
+0x00004aa1 0xfffffff017008aa1 panic: illegal chip definition: no static decode implementation: %s
+0x00004ae5 0xfffffff017008ae5 chp->chp_type
+0x00004af3 0xfffffff017008af3 rsa1024
+0x00004afb 0xfffffff017008afb rsa3072
+0x00004b03 0xfffffff017008b03 im4c
+0x00004b08 0xfffffff017008b08 hybridscheme3
+0x00004b16 0xfffffff017008b16 panic: illegal property definition: %s
+0x00004b3d 0xfffffff017008b3d panic: non-%s property set: property = %s, type = %s
+0x00004b72 0xfffffff017008b72 panic: property not present in chip instance: %s
+0x00004ba3 0xfffffff017008ba3 CHIP_AP_DDI_SHA2_384
+0x00004bb8 0xfffffff017008bb8 kcinstall nonce hash
+0x00004bcd 0xfffffff017008bcd CHIP_AP_KCINSTALL
+0x00004bdf 0xfffffff017008bdf TXM module
+0x00004bea 0xfffffff017008bea panic: function should never be called: %s
+0x00004c15 0xfffffff017008c15 _txm_runtime_log
+0x00004c26 0xfffffff017008c26 _txm_runtime_log_handle
+0x00004c3e 0xfffffff017008c3e _txm_runtime_get_identifier_bool
+0x00004c5f 0xfffffff017008c5f _txm_runtime_get_identifier_uint32
+0x00004c82 0xfffffff017008c82 _txm_runtime_get_identifier_uint64
+0x00004ca5 0xfffffff017008ca5 _txm_runtime_get_identifier_digest
+0x00004cc8 0xfffffff017008cc8 _txm_runtime_get_identifier_cstr
+0x00004ce9 0xfffffff017008ce9 _txm_runtime_alloc_type
+0x00004d01 0xfffffff017008d01 _txm_runtime_dealloc_type
+0x00004d1b 0xfffffff017008d1b _txm_runtime_set_nonce
+0x00004d32 0xfffffff017008d32 _txm_runtime_roll_nonce
+0x00004d4a 0xfffffff017008d4a _txm_runtime_copy_nonce
+0x00004d62 0xfffffff017008d62 0x%llx
+0x00004d69 0xfffffff017008d69 panic: digest length overflow: actual = %lu, expected <= %lu
+0x00004da6 0xfffffff017008da6 panic: digest length overflow: actual = %lu, expected >= %lu
+0x00004de3 0xfffffff017008de3 panic: unexpected expert: op = %s, actual = %s, expected = %s
+0x00004e21 0xfffffff017008e21 lvl
+0x00004e25 0xfffffff017008e25   �������� 
+0x00004e31 0xfffffff017008e31 sb
+0x00004e34 0xfffffff017008e34 %6s  %-36s : %s
+0x00004e44 0xfffffff017008e44 expert
+0x00004e4b 0xfffffff017008e4b n/a
+0x00004e4f 0xfffffff017008e4f expert magic
+0x00004e5c 0xfffffff017008e5c %s %-36s : 0x%x
+0x00004e6c 0xfffffff017008e6c bounds safety
+0x00004e7a 0xfffffff017008e7a debug level
+0x00004e86 0xfffffff017008e86 diagnostic level
+0x00004e97 0xfffffff017008e97 secure boot
+0x00004ea3 0xfffffff017008ea3 boot chip
+0x00004ead 0xfffffff017008ead exception level
+0x00004ebd 0xfffffff017008ebd unprivileged limit
+0x00004ed0 0xfffffff017008ed0 %#x
+0x00004ed4 0xfffffff017008ed4 %#llx
+0x00004eda 0xfffffff017008eda pi->p_type->pt_switchable
+0x00004ef4 0xfffffff017008ef4 %s %-36s
+0x00004efd 0xfffffff017008efd expert state
+0x00004f0a 0xfffffff017008f0a level
+0x00004f10 0xfffffff017008f10 failed to query property: %s: %d
+0x00004f31 0xfffffff017008f31 EL0
+0x00004f35 0xfffffff017008f35 EL1
+0x00004f39 0xfffffff017008f39 EL2
+0x00004f3d 0xfffffff017008f3d GL0
+0x00004f41 0xfffffff017008f41 GL1
+0x00004f45 0xfffffff017008f45 GL2
+0x00004f49 0xfffffff017008f49 0x%x
+0x00004f4e 0xfffffff017008f4e manifest
+0x00004f57 0xfffffff017008f57 panic: nonce too large: actual = %lu, expected <= %ld
+0x00004f8d 0xfffffff017008f8d bool
+0x00004f92 0xfffffff017008f92 uint32
+0x00004f99 0xfffffff017008f99 uint64
+0x00004fa0 0xfffffff017008fa0 digest
+0x00004fa7 0xfffffff017008fa7 version
+0x00004faf 0xfffffff017008faf ==
+0x00004fb2 0xfffffff017008fb2 <=
+0x00004fb5 0xfffffff017008fb5 >=
+0x00004fb8 0xfffffff017008fb8 *=
+0x00004fbb 0xfffffff017008fbb |>
+0x00004fbe 0xfffffff017008fbe **
+0x00004fc1 0xfffffff017008fc1 panic: buffer not large enough for digest: actual = %lu, expected >= %lu
+0x0000500a 0xfffffff01700900a failed to entangle nonce: %d
+0x00005027 0xfffffff017009027 srd nonce hash
+0x00005036 0xfffffff017009036 ,
+0x00005038 0xfffffff017009038 .
+0x0000503a 0xfffffff01700903a 0.0.0.0.0,0
+0x00005046 0xfffffff017009046 panic: invalid min/max: min = %u, max = %u
+0x00005071 0xfffffff017009071 pqc validation flags
+0x00005086 0xfffffff017009086 374
+0x0000508a 0xfffffff01700908a Code Signing Monitor Image4 Module Version 7.0.0: Sat Oct  3 14:41:54 PDT 2026; root:AppleImage4_txm-374~8637/libimage4_TXM/RELEASE_ARM64E
+0x00005115 0xfffffff017009115 RELEASE
+0x0000511d 0xfffffff01700911d @(#)VERSION:Code Signing Monitor Image4 Module Version 7.0.0: Sat Oct  3 14:41:54 PDT 2026; root:AppleImage4_txm-374~8637/libimage4_TXM/RELEASE_ARM64E
+0x000051b4 0xfffffff0170091b4 /Library/Caches/com.apple.xbs/DEB37DE6-F1E0-4B00-9671-20A60B263837/TemporaryDirectory.ZfPfXc/Binaries/AppleImage4_txm/install/Symbols/image4_TXM
+0x00005245 0xfffffff017009245 Image4: supplementary Root CA already exists: %u
+0x00005276 0xfffffff017009276 boot-command
+0x00005283 0xfffffff017009283 Image4: darwin pseudo-expert: unable to provide UniqueDeviceID [ChipID]
+0x000052cb 0xfffffff0170092cb Image4: darwin pseudo-expert: unable to provide UniqueDeviceID [UniqueChipID]
+0x00005319 0xfffffff017009319 Image4: darwin pseudo-expert: invalid VolumeUuid [Length]
+0x00005353 0xfffffff017009353 Image4: darwin pseudo-expert: invalid VolumeUuid [Termination]
+0x00005392 0xfffffff017009392 Image4: darwin pseudo-expert: invalid VolumeUuid [Encoding]
+0x000053ce 0xfffffff0170093ce cryptex1-chip-id
+0x000053df 0xfffffff0170093df lp-stng
+0x000053e7 0xfffffff0170093e7 LocalPolicy|AntiReplayNone
+0x00005402 0xfffffff017009402 AP
+0x00005405 0xfffffff017009405 AP|Global
+0x0000540f 0xfffffff01700940f AP|PDI
+0x00005416 0xfffffff017009416 AP|DDI
+0x0000541d 0xfffffff01700941d AP|SRDP
+0x00005425 0xfffffff017009425 Cryptex1|Splat
+0x00005434 0xfffffff017009434 Cryptex1|SplatGlobal
+0x00005449 0xfffffff017009449 Cryptex1|SemiSplat
+0x0000545c 0xfffffff01700945c Cryptex1|SemiSplatGlobal
+0x00005475 0xfffffff017009475 Cryptex1|UpdateBrain
+0x0000548a 0xfffffff01700948a Cryptex1|SafariDownlevel
+0x000054a3 0xfffffff0170094a3 Cryptex1|SecureMobileAssetBrain
+0x000054c3 0xfffffff0170094c3 Cryptex1|Generic
+0x000054d4 0xfffffff0170094d4 Cryptex1|SecureMobileAssetInstall
+0x000054f6 0xfffffff0170094f6 Cryptex1|SecureMobileAssetLoad
+0x00005515 0xfffffff017009515 Cryptex1|SecureMobileAssetWithCodeInstall
+0x0000553f 0xfffffff01700953f Cryptex1|SecureMobileAssetWithCodeLoad
+0x00005566 0xfffffff017009566 Software|FF00
+0x00005574 0xfffffff017009574 Software|FF01
+0x00005582 0xfffffff017009582 Software|FF06
+0x00005590 0xfffffff017009590 Ap|EphemeralDiavlo
+0x000055a3 0xfffffff0170095a3 Ap|PersistentDiavlo
+0x000055b7 0xfffffff0170095b7 Cryptex1|GenericDiavlo
+0x000055ce 0xfffffff0170095ce Image4: unable to acquire Diavlo Root CA from expert: %u
+0x00005607 0xfffffff017009607 Image4: unable to build decode implementation for Diavlo: %u
+0x00005644 0xfffffff017009644 Image4: invalid nonce type for setting digest: %u
+0x00005676 0xfffffff017009676 Image4: nonce digest too large for TXM: %lu
+0x000056a2 0xfffffff0170096a2 Image4: attempted to set nonce digest again: %u
+0x000056d2 0xfffffff0170096d2 Image4: invalid nonce type for rolling: %u
+0x000056fd 0xfffffff0170096fd Image4: unable to setup /chosen node in TXM
+0x00005729 0xfffffff017009729 Image4: unable to setup /product node in TXM
+0x00005756 0xfffffff017009756 Image4: unable to setup /defaults node in TXM
+0x00005784 0xfffffff017009784 Image4: unable to setup /chosen/manifest-properties node in TXM
+0x000057c4 0xfffffff0170097c4 Image4: unable to setup /chosen/asmb node in TXM
+0x000057f5 0xfffffff0170097f5 TXM
+0x000057f9 0xfffffff0170097f9 %u.%u.%u.%u.%u,%u
+0x0000580b 0xfffffff01700980b Image4: manifest evaluation: attempting 'rpnh' policy
+0x00005841 0xfffffff017009841 Image4: manifest evaluation: attempting 'vnum' policy
+0x00005877 0xfffffff017009877 Image4: manifest evaluation: 'vnum' ignored for satellite evaluation
+0x000058bc 0xfffffff0170098bc Image4: manifest evaluation: unable to obtain environment OS version: %u
+0x00005905 0xfffffff017009905 Image4: manifest evaluation: unable to obtain manifest version: %u
+0x00005948 0xfffffff017009948 Image4: manifest evaluation: 'vnum' mismatch: build tuple %u
+0x00005985 0xfffffff017009985 environment
+0x00005991 0xfffffff017009991 Image4: manifest evaluation: 'EPRO' and 'ESEC' ignored for satellite evaluation
+0x000059e1 0xfffffff0170099e1 Image4: payload evaluation: failed to get payload type: %d
+0x00005a1c 0xfffffff017009a1c Image4: payload evaluation: failed production status check: %u
+0x00005a5b 0xfffffff017009a5b Image4: payload evaluation: failed security mode check: %u
+0x00005a96 0xfffffff017009a96 Image4: payload evaluation: attempting fusing policy: '%c%c%c%c'
+0x00005ad7 0xfffffff017009ad7 Image4: payload evaluation: '%c%c%c%c' mismtch
+0x00005b06 0xfffffff017009b06 AP|SubsequentStage
+0x00005b19 0xfffffff017009b19 Image4: manifest evaluation: no policy for first stage anti-replay
+0x00005b5c 0xfffffff017009b5c Image4: manifest evaluation: attempting first stage anti-replay policy: %u
+0x00005ba7 0xfffffff017009ba7 Image4: manifest evaluation: enforcing boot nonce
+0x00005bd9 0xfffffff017009bd9 Image4: manifest evaluation: nonce tag: '%c%c%c%c'
+0x00005c0c 0xfffffff017009c0c Image4: manifest evaluation: nonce type: %u
+0x00005c38 0xfffffff017009c38 Image4: manifest evaluation: manifest does not have anti-replay nonce
+0x00005c7e 0xfffffff017009c7e Image4: manifest evaluation: unable to get nonce from manifest: %u
+0x00005cc1 0xfffffff017009cc1 Image4: manifest evaluation: unable to get nonce from expert: %u
+0x00005d02 0xfffffff017009d02 Image4: manifest evaluation: '%c%c%c%c' mismatch
+0x00005d33 0xfffffff017009d33 Image4: manifest evaluation: enforcing cryptex1 nonce
+0x00005d69 0xfffffff017009d69 Image4: manifest evaluation: domain tag: '%c%c%c%c'
+0x00005d9d 0xfffffff017009d9d Image4: manifest evaluation: nonce tag:  '%c%c%c%c'
+0x00005dd1 0xfffffff017009dd1 Image4: manifest evaluation: unable to get domain from manifest: %u
+0x00005e15 0xfffffff017009e15 Image4: manifest evaluation: unable to get type from domain: %u
+0x00005e55 0xfffffff017009e55 Image4: manifest evaluation: using nonce type:  %u
+0x00005e88 0xfffffff017009e88 Image4: manifest evaluation: enforcing restore-info nonce
+0x00005ec2 0xfffffff017009ec2 Image4: manifest evaluation: signing-authority: %u
+0x00005ef5 0xfffffff017009ef5 Image4: manifest evaluation: restore-info tag: '%c%c%c%c'
+0x00005f2f 0xfffffff017009f2f Image4: manifest evaluation: manifest tag: '%c%c%c%c'
+0x00005f65 0xfffffff017009f65 Image4: manifest evaluation: manifest does not have an attached restore-info
+0x00005fb2 0xfffffff017009fb2 Image4: manifest evaluation: unable to get seed from restore-info: %u
+0x00005ff8 0xfffffff017009ff8 Image4: manifest evaluation: restore-info seed too large: %lu
+0x00006036 0xfffffff01700a036 Image4: manifest evaluation: unable to compute nonce with expert: %u
+0x0000607b 0xfffffff01700a07b Image4: manifest evaluation: no policy for subsequent stage anti-replay
+0x000060c3 0xfffffff01700a0c3 Image4: manifest evaluation: attempting subsequent stage anti-replay policy: %u
+0x00006113 0xfffffff01700a113 Image4: manifest evaluation: enforcing subsequent stage policy: %u
+0x00006156 0xfffffff01700a156 Image4: manifest evaluation: unable to obtain previous stage digest: %u
+0x0000619e 0xfffffff01700a19e Image4: manifest evaluation: previous stage digest mismatch
+0x000061da 0xfffffff01700a1da Image4: manifest evaluation: manifest enables mix-and-match
+0x00006216 0xfffffff01700a216 Image4: manifest evaluation: environment enables mix-and-match
+0x00006255 0xfffffff01700a255 Image4: manifest evaluation: starting signature and identity evaluation: %s
+0x000062a1 0xfffffff01700a2a1 Image4: manifest evaluation: unable to resolve a valid decode implementation
+0x000062ee 0xfffffff01700a2ee Image4: manifest evaluation: starting auxiliary evaluation
+0x00006329 0xfffffff01700a329 Image4: manifest evaluation: no environment specific auxiliary policy
+0x0000636f 0xfffffff01700a36f Image4: manifest evaluation: failed environment specific policy: %u
+0x000063b3 0xfffffff01700a3b3 Image4: manifest evaluation: auxiliary evaluation successful
+0x000063f0 0xfffffff01700a3f0 Image4: manifest evaluation: starting anti-replay evaluation
+0x0000642d 0xfffffff01700a42d Image4: manifest evaluation: failed first stage anti-replay: %u
+0x0000646d 0xfffffff01700a46d Image4: manifest evaluation: failed subsequent stage anti-replay: %u
+0x000064b2 0xfffffff01700a4b2 Image4: manifest evaluation: anti-replay evaluation successful
+0x000064f1 0xfffffff01700a4f1 Image4: payload evaluation: starting signature evaluation: %s
+0x0000652f 0xfffffff01700a52f Image4: payload evaluation: unable to resolve a valid decode implementation
+0x0000657b 0xfffffff01700a57b Image4: payload evaluation: starting auxiliary evaluation
+0x000065b5 0xfffffff01700a5b5 Image4: payload evaluation: failed fusing policy: %u
+0x000065ea 0xfffffff01700a5ea Image4: payload evaluation: auxiliary evaluation successful
+0x00006626 0xfffffff01700a626 Image4: manifest evaluation: insufficient space for manifest hash
+0x00006668 0xfffffff01700a668 Image4: manifest evaluation: failed: %d, %u
+0x00006694 0xfffffff01700a694 Image4: manifest evaluation: failed to compute manifest digest: %d
+0x000066d7 0xfffffff01700a6d7 Image4: manifest evaluation: signature and identity evaluation successful
+0x00006721 0xfffffff01700a721 Image4: manifest evaluation: '%c%c%c%c'
+0x00006749 0xfffffff01700a749 Image4: manifest evaluation: unexpected property
+0x0000677a 0xfffffff01700a77a Image4: manifest evaluation: 'vuid' ignored for satellite evaluation
+0x000067bf 0xfffffff01700a7bf Image4: manifest evaluation: 'stng' ignored for satellite evaluation
+0x00006804 0xfffffff01700a804 Image4: manifest evaluation: 'lobo' ignored for satellite evaluation
+0x00006849 0xfffffff01700a849 Image4: manifest evaluation: 'iuob' ignored for satellite evaluation
+0x0000688e 0xfffffff01700a88e Image4: manifest evaluation: 'data' ignored for satellite evaluation
+0x000068d3 0xfffffff01700a8d3 Image4: manifest evaluation: property ignored
+0x00006901 0xfffffff01700a901 Image4: manifest evaluation: property matched
+0x0000692f 0xfffffff01700a92f Image4: manifest evaluation: property mismatch: %u
+0x00006962 0xfffffff01700a962 Image4: manifest evaluation: coreTrustVerifyChain failure: 0x%0X
+0x000069a3 0xfffffff01700a9a3 Image4: manifest evaluation: coreTrustVerifySignature failure: 0x%0X
+0x000069e8 0xfffffff01700a9e8 Image4: payload evaluation: payload type: '%c%c%c%c'
+0x00006a1d 0xfffffff01700aa1d Image4: payload evaluation: insufficient space for payload hash
+0x00006a5d 0xfffffff01700aa5d Image4: payload evaluation: failed to compute payload digest: %d
+0x00006a9e 0xfffffff01700aa9e Image4: payload evaluation: failed: %d, %u
+0x00006ac9 0xfffffff01700aac9 Image4: payload evaluation: signature evaluation successful
+0x00006b05 0xfffffff01700ab05 Image4: payload evaluation: '%c%c%c%c'
+0x00006b2c 0xfffffff01700ab2c Image4: payload evaluation: property ignored
+0x00006b59 0xfffffff01700ab59 Image4: payload evaluation: property matched
+0x00006b86 0xfffffff01700ab86 Image4: payload evaluation: property mismatch: %u
+0x00006bb8 0xfffffff01700abb8 Image4: manifest evaluation: starting trust evaluation
+0x00006bef 0xfffffff01700abef Image4: manifest evaluation: trust evaluation successful
+0x00006c28 0xfffffff01700ac28 Image4: payload evaluation: starting trust evaluation
+0x00006c5e 0xfffffff01700ac5e Image4: payload evaluation: trust evaluation successful
+0x00006c96 0xfffffff01700ac96 Image4: satellite trust evaluation disallowed with type: 0x%08X
+0x00006cd6 0xfffffff01700acd6 rsa2048
+0x00006cde 0xfffffff01700acde *
+0x00006ce0 0xfffffff01700ace0 CoreEntitlements: subset | %.*s: 0x%04X
+
+0x00006d09 0xfffffff01700ad09 CoreEntitlements: validation | %.*s: 0x%04X
+

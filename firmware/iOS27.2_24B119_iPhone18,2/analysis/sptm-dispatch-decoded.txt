@@ -1,0 +1,134 @@
+image base 0xfffffff027004000; __TEXT_EXEC 0xfffffff0270b4000-0xfffffff02711c000
+__DATA_CONST 0xfffffff02701c000 file 0x18000; 52 name entries in 7 tables
+
+### raw hex of first 3 UAT entries (24 bytes each)
+SPTM_UAT_ENDPOINT_INIT_STATE:
+  bytes: 280d00000000100004750c00000020800000000000000000
+  u32:   0x00000d28 0x00100000 0x000c7504 0x80200000 0x00000000 0x00000000
+  u64:   0x0010000000000d28 0x80200000000c7504 0x0000000000000000
+SPTM_UAT_ENDPOINT_DESTROY_STATE:
+  bytes: 450d00000000100028720c00000020800000000000000000
+  u32:   0x00000d45 0x00100000 0x000c7228 0x80200000 0x00000000 0x00000000
+  u64:   0x0010000000000d45 0x80200000000c7228 0x0000000000000000
+SPTM_UAT_ENDPOINT_MAP_TABLE:
+  bytes: 650d000000001000886d0c00000020800000000000000000
+  u32:   0x00000d65 0x00100000 0x000c6d88 0x80200000 0x00000000 0x00000000
+  u64:   0x0010000000000d65 0x80200000000c6d88 0x0000000000000000
+
+### table @ 0xfffffff02701c0e0 (14 entries)
+  [ 0] 0xfffffff02701c0e0 SPTM_UAT_ENDPOINT_INIT_STATE
+       u32[1..5]=0x100000 0xc7504 0x80200000 0x0 0x0  u64[1]=0x80200000000c7504 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270cb504
+  [ 1] 0xfffffff02701c0f8 SPTM_UAT_ENDPOINT_DESTROY_STATE
+       u32[1..5]=0x100000 0xc7228 0x80200000 0x0 0x0  u64[1]=0x80200000000c7228 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270cb228
+  [ 2] 0xfffffff02701c110 SPTM_UAT_ENDPOINT_MAP_TABLE
+       u32[1..5]=0x100000 0xc6d88 0x80200000 0x0 0x0  u64[1]=0x80200000000c6d88 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270cad88
+  [ 3] 0xfffffff02701c128 SPTM_UAT_ENDPOINT_UNMAP_TABLE
+       u32[1..5]=0x100000 0xc6a60 0x80200000 0x0 0x0  u64[1]=0x80200000000c6a60 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270caa60
+  [ 4] 0xfffffff02701c140 SPTM_UAT_ENDPOINT_MAP_BEGIN
+       u32[1..5]=0x100000 0xc5f9c 0x80200000 0x0 0x0  u64[1]=0x80200000000c5f9c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c9f9c
+  [ 5] 0xfffffff02701c158 SPTM_UAT_ENDPOINT_MAP_CONTINUE
+       u32[1..5]=0x100000 0xc5dec 0x80200000 0x0 0x0  u64[1]=0x80200000000c5dec u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c9dec
+  [ 6] 0xfffffff02701c170 SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_BEGIN
+       u32[1..5]=0x100000 0xc58fc 0x80200000 0x0 0x0  u64[1]=0x80200000000c58fc u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c98fc
+  [ 7] 0xfffffff02701c188 SPTM_UAT_ENDPOINT_PREPARE_FW_UNMAP_CONTINUE
+       u32[1..5]=0x100000 0xc55d4 0x80200000 0x0 0x0  u64[1]=0x80200000000c55d4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c95d4
+  [ 8] 0xfffffff02701c1a0 SPTM_UAT_ENDPOINT_UNMAP_BEGIN
+       u32[1..5]=0x100000 0xc4620 0x80200000 0x0 0x0  u64[1]=0x80200000000c4620 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c8620
+  [ 9] 0xfffffff02701c1b8 SPTM_UAT_ENDPOINT_UNMAP_CONTINUE
+       u32[1..5]=0x100000 0xc42a4 0x80200000 0x0 0x0  u64[1]=0x80200000000c42a4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c82a4
+  [10] 0xfffffff02701c1d0 SPTM_UAT_ENDPOINT_SET_CTX_ID
+       u32[1..5]=0x100000 0xc3acc 0x80200000 0x0 0x0  u64[1]=0x80200000000c3acc u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c7acc
+  [11] 0xfffffff02701c1e8 SPTM_UAT_ENDPOINT_REMOVE_CTX_ID
+       u32[1..5]=0x100000 0xc3838 0x80200000 0x0 0x0  u64[1]=0x80200000000c3838 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c7838
+  [12] 0xfffffff02701c200 SPTM_UAT_ENDPOINT_GET_INFO
+       u32[1..5]=0x100000 0xc3360 0x80200000 0x0 0x0  u64[1]=0x80200000000c3360 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270c7360
+  [13] 0xfffffff02701c218 SPTM_UAT_ENDPOINT_REVOKE_SAPT_MULTIPAGE
+       u32[1..5]=0x9700000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  
+
+### table @ 0xfffffff02701c848 (13 entries)
+  [ 0] 0xfffffff02701c848 SPTM_CPUTRACE_ENDPOINTID_IS_MODE
+       u32[1..5]=0x100000 0xd0420 0x80200000 0x0 0x0  u64[1]=0x80200000000d0420 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d4420
+  [ 1] 0xfffffff02701c860 SPTM_CPUTRACE_ENDPOINTID_PA_CRV_ADDR
+       u32[1..5]=0x100000 0xd040c 0x80200000 0x0 0x0  u64[1]=0x80200000000d040c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d440c
+  [ 2] 0xfffffff02701c878 SPTM_CPUTRACE_ENDPOINTID_PA_CRV_SIZE
+       u32[1..5]=0x100000 0xd01f0 0x80200000 0x1 0x0  u64[1]=0x80200000000d01f0 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d41f0
+  [ 3] 0xfffffff02701c890 SPTM_CPUTRACE_ENDPOINTID_PA_SET_BASE
+       u32[1..5]=0x100000 0xd0180 0x80200000 0x1 0x0  u64[1]=0x80200000000d0180 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d4180
+  [ 4] 0xfffffff02701c8a8 SPTM_CPUTRACE_ENDPOINTID_PA_START
+       u32[1..5]=0x100000 0xd0114 0x80200000 0x1 0x0  u64[1]=0x80200000000d0114 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d4114
+  [ 5] 0xfffffff02701c8c0 SPTM_CPUTRACE_ENDPOINTID_PA_STOP
+       u32[1..5]=0x100000 0xcfc7c 0x80200000 0x0 0x0  u64[1]=0x80200000000cfc7c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d3c7c
+  [ 6] 0xfffffff02701c8d8 SPTM_CPUTRACE_ENDPOINTID_VA_FRM_LOCK
+       u32[1..5]=0x100000 0xcf81c 0x80200000 0x0 0x0  u64[1]=0x80200000000cf81c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d381c
+  [ 7] 0xfffffff02701c8f0 SPTM_CPUTRACE_ENDPOINTID_VA_FRM_UNLOCK
+       u32[1..5]=0x100000 0xcf570 0x80200000 0x1 0x0  u64[1]=0x80200000000cf570 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d3570
+  [ 8] 0xfffffff02701c908 SPTM_CPUTRACE_ENDPOINTID_VA_INIT
+       u32[1..5]=0x100000 0xcf224 0x80200000 0x1 0x0  u64[1]=0x80200000000cf224 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d3224
+  [ 9] 0xfffffff02701c920 SPTM_CPUTRACE_ENDPOINTID_VA_DEINIT
+       u32[1..5]=0x100000 0xceeac 0x80200000 0x1 0x0  u64[1]=0x80200000000ceeac u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d2eac
+  [10] 0xfffffff02701c938 SPTM_CPUTRACE_ENDPOINTID_VA_SET_BASE
+       u32[1..5]=0x100000 0xcecbc 0x80200000 0x1 0x0  u64[1]=0x80200000000cecbc u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d2cbc
+  [11] 0xfffffff02701c950 SPTM_CPUTRACE_ENDPOINTID_VA_START
+       u32[1..5]=0x100000 0xcea60 0x80200000 0x1 0x0  u64[1]=0x80200000000cea60 u64[2]=0x1  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d2a60
+  [12] 0xfffffff02701c968 SPTM_CPUTRACE_ENDPOINTID_VA_STOP
+       u32[1..5]=0x9a00000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  
+
+### table @ 0xfffffff02701ce48 (10 entries)
+  [ 0] 0xfffffff02701ce48 SPTM_NVME_ENDPOINTID_ENABLE_CG
+       u32[1..5]=0x100000 0xd6fb8 0x80200000 0x0 0x0  u64[1]=0x80200000000d6fb8 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270dafb8
+  [ 1] 0xfffffff02701ce60 SPTM_NVME_ENDPOINTID_MAP_PAGES
+       u32[1..5]=0x100000 0xd6784 0x80200000 0x0 0x0  u64[1]=0x80200000000d6784 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270da784
+  [ 2] 0xfffffff02701ce78 SPTM_NVME_ENDPOINTID_UNMAP_PAGES
+       u32[1..5]=0x100000 0xd6664 0x80200000 0x0 0x0  u64[1]=0x80200000000d6664 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270da664
+  [ 3] 0xfffffff02701ce90 SPTM_NVME_ENDPOINTID_INIT
+       u32[1..5]=0x100000 0xd6324 0x80200000 0x0 0x0  u64[1]=0x80200000000d6324 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270da324
+  [ 4] 0xfffffff02701cea8 SPTM_NVME_ENDPOINTID_ADMIN_QUEUE_REGS
+       u32[1..5]=0x100000 0xd60f0 0x80200000 0x0 0x0  u64[1]=0x80200000000d60f0 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270da0f0
+  [ 5] 0xfffffff02701cec0 SPTM_NVME_ENDPOINTID_IOQA_REG
+       u32[1..5]=0x100000 0xd5ee4 0x80200000 0x0 0x0  u64[1]=0x80200000000d5ee4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d9ee4
+  [ 6] 0xfffffff02701ced8 SPTM_NVME_ENDPOINTID_IOSQ_REG
+       u32[1..5]=0x100000 0xd5aa4 0x80200000 0x0 0x0  u64[1]=0x80200000000d5aa4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d9aa4
+  [ 7] 0xfffffff02701cef0 SPTM_NVME_ENDPOINTID_IOCQ_REG
+       u32[1..5]=0x100000 0xd560c 0x80200000 0x0 0x0  u64[1]=0x80200000000d560c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d960c
+  [ 8] 0xfffffff02701cf08 SPTM_NVME_ENDPOINTID_SHA_REG
+       u32[1..5]=0x100000 0xd51f8 0x80200000 0x0 0x0  u64[1]=0x80200000000d51f8 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d91f8
+  [ 9] 0xfffffff02701cf20 SPTM_NVME_ENDPOINTID_SET_SQ_ENTRY
+       u32[1..5]=0xa300000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  
+
+### table @ 0xfffffff02701ea60 (1 entries)
+  [ 0] 0xfffffff02701ea60 VIOLATION_ILLEGAL_SPTM_ENDPOINT
+       u32[1..5]=0x100000 0xca6f 0x100000 0xca95 0x100000  u64[1]=0x1000000000ca6f u64[2]=0x1000000000ca95  +4=handler_off->0xfffffff027104000
+
+### table @ 0xfffffff027022988 (4 entries)
+  [ 0] 0xfffffff027022988 TXM_TO_SPTM_ENDPOINTID_FIXUPS_COMPLETE
+       u32[1..5]=0x100000 0xfeee4 0x80200000 0x0 0x0  u64[1]=0x80200000000feee4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff027102ee4
+  [ 1] 0xfffffff0270229a0 TXM_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE
+       u32[1..5]=0x100000 0x10690c 0x80200000 0x0 0x0  u64[1]=0x802000000010690c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff02710a90c
+  [ 2] 0xfffffff0270229b8 TXM_TO_SPTM_ENDPOINTID_RETYPE
+       u32[1..5]=0x100000 0x110ca4 0x80200000 0x0 0x0  u64[1]=0x8020000000110ca4 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff027114ca4
+  [ 3] 0xfffffff0270229d0 TXM_TO_SPTM_ENDPOINTID_USER_ASID
+       u32[1..5]=0xb200000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  
+
+### table @ 0xfffffff027022f70 (4 entries)
+  [ 0] 0xfffffff027022f70 SK_TO_SPTM_ENDPOINTID_REGISTER_DISPATCH_TABLE
+       u32[1..5]=0x100000 0x10781c 0x80200000 0x0 0x0  u64[1]=0x802000000010781c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff02710b81c
+  [ 1] 0xfffffff027022f88 SK_TO_SPTM_ENDPOINTID_RETYPE
+       u32[1..5]=0x100000 0xfa51c 0x80200000 0x0 0x0  u64[1]=0x80200000000fa51c u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270fe51c
+  [ 2] 0xfffffff027022fa0 SK_TO_SPTM_ENDPOINTID_PHYS_TO_TYPE
+       u32[1..5]=0x100000 0xfa8cc 0x80200000 0x0 0x0  u64[1]=0x80200000000fa8cc u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270fe8cc
+  [ 3] 0xfffffff027022fb8 SK_TO_SPTM_ENDPOINTID_IS_SK_DEFAULT_TAGGABLE
+       u32[1..5]=0xb500000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  
+
+### table @ 0xfffffff027023570 (6 entries)
+  [ 0] 0xfffffff027023570 SPTM_HIB_ENDPOINTID_HASH_HIBSEG_PAGE
+       u32[1..5]=0x100000 0xd3930 0x80200000 0x0 0x0  u64[1]=0x80200000000d3930 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d7930
+  [ 1] 0xfffffff027023588 SPTM_HIB_ENDPOINTID_HASH_PAGE
+       u32[1..5]=0x100000 0xd3ac8 0x80200000 0x0 0x0  u64[1]=0x80200000000d3ac8 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d7ac8
+  [ 2] 0xfffffff0270235a0 SPTM_HIB_ENDPOINTID_FINALIZE_HASH
+       u32[1..5]=0x100000 0xd3f58 0x80200000 0x0 0x0  u64[1]=0x80200000000d3f58 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d7f58
+  [ 3] 0xfffffff0270235b8 SPTM_HIB_ENDPOINTID_FINALIZE_SK
+       u32[1..5]=0x100000 0xd40d0 0x80200000 0x0 0x0  u64[1]=0x80200000000d40d0 u64[2]=0x0  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d80d0
+  [ 4] 0xfffffff0270235d0 SPTM_HIB_ENDPOINTID_FINALIZE_IMAGE
+       u32[1..5]=0x100000 0xd46c8 0x80200000 0x2 0x0  u64[1]=0x80200000000d46c8 u64[2]=0x2  +4=handler_off->0xfffffff027104000; +8lo=code_off->0xfffffff0270d86c8
+  [ 5] 0xfffffff0270235e8 SPTM_HIB_ENDPOINTID_IOFILTER_PROTECTED_WRITE
+       u32[1..5]=0xaf00000 0x0 0x0 0x0 0x0  u64[1]=0x0 u64[2]=0x0  

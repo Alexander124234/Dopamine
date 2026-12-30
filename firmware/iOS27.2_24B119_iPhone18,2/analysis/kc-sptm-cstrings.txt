@@ -1,0 +1,268 @@
+0xfffffe0007044ec3 [com.apple.kernel] exclaves: xnu proxy endpoint call failed:	endpoint id %ld scid 0x%lx status %u
+ @%s:%d
+0xfffffe000705ab64 [com.apple.kernel] sptm_check_sapt_is_writable failed paddr: 0x%llx ret: %u @%s:%d
+0xfffffe000705c0e3 [com.apple.kernel] %s: sptm_get_table_mapping_count returned failure for paddr 0x%llx @%s:%d
+0xfffffe000705c12d [com.apple.kernel] sptm_get_page_table_refcnt
+0xfffffe000705c549 [com.apple.kernel] %s: sptm_page_is_sk_shared_realtime(%p, %p) failed @%s:%d
+0xfffffe000705c7f6 [com.apple.kernel] %s: unexpected null arguments - state: %p, sptm_ops: %p @%s:%d
+0xfffffe000705c835 [com.apple.kernel] pmap_sptm_update_cache_attr_ops_collect
+0xfffffe000705cf32 [com.apple.kernel] %s: sptm_check_inflight returned failure for paddr 0x%llx @%s:%d
+0xfffffe000705cf73 [com.apple.kernel] sptm_paddr_is_inflight
+0xfffffe000705cffb [com.apple.kernel] %s: sptm_paddr_is_last_mapping returned failure for paddr 0x%llx @%s:%d
+0xfffffe000705d043 [com.apple.kernel] sptm_frame_is_last_mapping
+0xfffffe000705d141 [com.apple.kernel] sptm_stability_hacks
+0xfffffe000705ef55 [com.apple.kernel] %s: sptm_get_paddr_type returned failure for paddr 0x%llx @%s:%d
+0xfffffe000705ef96 [com.apple.kernel] sptm_get_frame_type
+0xfffffe0007099537 [com.apple.kernel] sptm_init
+0xfffffe00070c2969 [com.apple.kernel] exclave-endpoint
+0xfffffe00070c29f9 [com.apple.kernel] exclave-edk-endpoint
+0xfffffe00070c8c7d [com.apple.kernel] "TB_ASSERT: " "_Generic((transport), struct tb_endpoint_s *:_tb_priv_tb_endpoint, struct tb_connection_s *:_tb_priv_tb_connection, struct tb_transport_s *:_tb_priv_tb_transport, struct tb_transport_static_context_s *:_tb_priv_tb_transport_static_context )((transport))->static_vtable != ((void*)0)" ", " "\b\b" " (%s:%d)" @%s:%d
+0xfffffe00070c937c [com.apple.kernel] "TB_ASSERT: " "_Generic((con), struct tb_endpoint_s *:_tb_priv_tb_endpoint, struct tb_connection_s *:_tb_priv_tb_connection, struct tb_transport_s *:_tb_priv_tb_transport, struct tb_transport_static_context_s *:_tb_priv_tb_transport_static_context )((con))->message_handler_b" ", " "\b\b" " (%s:%d)" @%s:%d
+0xfffffe00070c96f3 [com.apple.kernel] site.struct _tb_endpoint_s
+0xfffffe00070ca845 [com.apple.kernel] Failed to create log server endpoint
+
+0xfffffe00070ca89b [com.apple.kernel] Failed to create log server endpoint
+
+0xfffffe000739f27c [com.apple.driver.AppleBasebandM20] _sepEndpointLock
+0xfffffe000739f2d7 [com.apple.driver.AppleBasebandM20] sep-endpoint'a4cc
+0xfffffe000739f2e9 [com.apple.driver.AppleBasebandM20] sep-endpoint,%c%c%c%c
+0xfffffe000739f367 [com.apple.driver.AppleBasebandM20] slaveEndpoint != nullptr
+0xfffffe000739f380 [com.apple.driver.AppleBasebandM20] _sepEndpoint
+0xfffffe000739f3f8 [com.apple.driver.AppleBasebandM20] getEndpoint
+0xfffffe000739f404 [com.apple.driver.AppleBasebandM20] locked && _sepEndpoint && _sepEndpoint->isEnabled()
+0xfffffe000739f481 [com.apple.driver.AppleBasebandM20] endpoint
+0xfffffe000739f6f5 [com.apple.driver.AppleBasebandM20] AppleSEPGenericTransfer::%s: Warning: Getting SEP endpoint is taking more than %d ms.
+0xfffffe000739f74b [com.apple.driver.AppleBasebandM20] AppleSEPGenericTransfer::%s: Enabling %c%c%c%c endpoint took %d ms.
+0xfffffe00073a0154 [com.apple.driver.AppleBasebandM20] AppleHDCPManager requires valid endpoint to start
+0xfffffe00073a057d [com.apple.driver.AppleBasebandM20] AppleSEPHDCPEndpoint
+0xfffffe00073a0592 [com.apple.driver.AppleBasebandM20] site.AppleSEPHDCPEndpoint
+0xfffffe00073a05cb [com.apple.driver.AppleBasebandM20] AppleSEPHDCPEndpoint.cpp
+0xfffffe00073a0813 [com.apple.driver.AppleBasebandM20] reply endpoint %u result %u size %u data 0x%08x
+
+0xfffffe00073a0883 [com.apple.driver.AppleBasebandM20] waitForEndpointAvailability
+0xfffffe00073a08f7 [com.apple.driver.AppleBasebandM20] signalForEndpointAvailabilty
+0xfffffe00073a0987 [com.apple.driver.AppleBasebandM20] AppleHDCPManager requires valid endpoint to start
+0xfffffe00073a0dd3 [com.apple.driver.AppleBasebandM20] reply endpoint %u result %u size %u data 0x%08x
+
+0xfffffe00073a1ecf [com.apple.driver.AppleBasebandM20] aks-endpoint
+0xfffffe00073a2f5a [com.apple.driver.AppleBasebandM20] sep-endpoint,sks
+0xfffffe00073a2fed [com.apple.driver.AppleBasebandM20] "Failed endpoint->setSendOOLBuffer() for SEP (ret=%x)" @%s:%d
+0xfffffe00073a306f [com.apple.driver.AppleBasebandM20] "Failed endpoint->setReceiveOOLBuffer() for SEP" @%s:%d
+0xfffffe00073a30a7 [com.apple.driver.AppleBasebandM20] %s:%spid:%d,%s:%s%s%s%s%s%u:%s sep_endpoint() failed to initialize%s
+
+0xfffffe00073a3149 [com.apple.driver.AppleBasebandM20] %s:%spid:%d,%s:%s%s%s%s%s%u:%s no sks endpoint to send to%s
+
+0xfffffe00073a3186 [com.apple.driver.AppleBasebandM20] %s:%spid:%d,%s:%s%s%s%s%s%u:%s we're on our way down and endpoint is disabled; fail request%s
+
+0xfffffe00073a31e5 [com.apple.driver.AppleBasebandM20] %s:%spid:%d,%s:%s%s%s%s%s%u:%s sleeping waiting for endpoint to wake up again.%s
+
+0xfffffe00073a4098 [com.apple.driver.AppleBasebandM20] "no SEP endpoint" @%s:%d
+0xfffffe00073a7b44 [com.apple.driver.AppleBasebandM20] void SEPEpoch::_init(IOSlaveEndpoint *)
+0xfffffe00073a7d7b [com.apple.driver.AppleBasebandM20] void SEPApNonce::_init(IOSlaveEndpoint *)
+0xfffffe00073a82d0 [com.apple.driver.AppleBasebandM20] bool AppleSEPDeviceService::_init(const discovery_endpoint_info_t *, AppleSEPManager *)
+0xfffffe00073a847c [com.apple.driver.AppleBasebandM20] AppleSEPEndpoint *AppleSEPDeviceService::getEndpoint(OSObject *, IOSlaveEndpoint::Action, void *)
+0xfffffe00073b3149 [com.apple.driver.AppleBasebandPCI] NULL != _keyEndpointService
+0xfffffe00073b3165 [com.apple.driver.AppleBasebandPCI] NULL != _keyEndpoint
+0xfffffe00073b55e1 [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint
+0xfffffe00073b55f6 [com.apple.driver.AppleBasebandPCI] site.AppleSMCKeysEndpoint
+0xfffffe00073b56dc [com.apple.driver.AppleBasebandPCI] Starting AppleSMCKeysEndpoint(%p) - (%s@%s)
+
+0xfffffe00073b5873 [com.apple.driver.AppleBasebandPCI] /Library/Caches/com.apple.xbs/75BB2F51-DEC8-4BC8-A6A3-B4ED26223D2F/TemporaryDirectory.NudJIk/Sources/AppleSMC/AppleSMCKeysEndpoint.cpp
+0xfffffe00073b58fa [com.apple.driver.AppleBasebandPCI] void *AppleSMCKeysEndpoint::_getSRAMAddressGated()
+0xfffffe00073b5944 [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint.cpp
+0xfffffe00073b5bcb [com.apple.driver.AppleBasebandPCI] SMCResult AppleSMCKeysEndpoint::_sendKeyMsgAndWaitForResponse(ApcKeyMsg *)
+0xfffffe00073b5ca1 [com.apple.driver.AppleBasebandPCI] SMCResult AppleSMCKeysEndpoint::_sendKeyMsgAndPollForResponse(ApcKeyMsg *)
+0xfffffe00073b5e50 [com.apple.driver.AppleBasebandPCI] void AppleSMCKeysEndpoint::_keyEndpointHandler(void *, void *)
+0xfffffe00073b5f57 [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): newState=%d _activeKeyCommand=%x notifyMBSEMessage=%x
+
+0xfffffe00073b5fe3 [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): now quiesced MBSE result (%x)
+
+0xfffffe00073b601e [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): newState=%d _activeKeyCommand=%x
+
+0xfffffe00073b605c [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): MBSE result  (%x)]
+
+0xfffffe00073b608c [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): NTAP result  (%x)]
+
+0xfffffe00073b60bc [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): unquiesced
+
+0xfffffe00073b60e4 [com.apple.driver.AppleBasebandPCI] AppleSMCKeysEndpoint::%s(): newState=%ld  _activeKeyCommand=%x ignored
+
+0xfffffe00073bffdd [com.apple.driver.AppleBasebandPCIMAVControl] aop-smc-endpoint-cfg
+0xfffffe00073c350b [com.apple.driver.AppleC26Charger] passing unhandled endpoint %d event to controller
+0xfffffe00073c353d [com.apple.driver.AppleC26Charger] unhandled cmd(0x%x) on rose crashlog endpoint
+0xfffffe00073c3f4e [com.apple.driver.AppleC26Charger] passing unhandled endpoint %d event to controller
+0xfffffe00073c3f80 [com.apple.driver.AppleC26Charger] unhandled cmd(0x%x) on durant crashlog endpoint
+0xfffffe0007433b19 [com.apple.driver.AppleGameControllerPersonality] Tunnel Endpoint GUID
+0xfffffe0007433b2e [com.apple.driver.AppleGameControllerPersonality] Tunnel Endpoint Device Model ID
+0xfffffe0007433b4e [com.apple.driver.AppleGameControllerPersonality] Tunnel Endpoint Device Vendor ID
+0xfffffe00074ac712 [com.apple.driver.AppleH16CameraInterface] !((mEndpoint) == nullptr)
+0xfffffe00074ced6c [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: _dfpEndpointNames = OSArray::withCapacity() failed!
+
+0xfffffe00074cedba [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: _ufpEndpointNames = OSArray::withCapacity() failed!
+
+0xfffffe00074cee08 [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: _dfpEndpointsCount = 0!
+
+0xfffffe00074cee3a [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: _ufpEndpointsCount = 0!
+
+0xfffffe00074cf126 [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: ok: %u, UFP endpoints: %u, DFP endpoints: %u
+
+0xfffffe00074d4639 [com.apple.driver.AppleHIDTransport] IOAV[%d] %s<0x%llx>::%s: missing dp-switch-ufp-endpoint
+
+0xfffffe00074fab7c [com.apple.driver.AppleHPM] ANS2Endpoint1
+0xfffffe00074fab8a [com.apple.driver.AppleHPM] endpointName
+0xfffffe00074fab97 [com.apple.driver.AppleHPM] %s::%d:Could not create/find ANS2Endpoint1 matching dictionary.
+
+0xfffffe00074fac11 [com.apple.driver.AppleHPM] ( 0 != endpointService )
+0xfffffe00074fac2a [com.apple.driver.AppleHPM] %s::%d:ANS2Endpoint1 didn't show up 
+
+0xfffffe00074fac5a [com.apple.driver.AppleHPM] fANS2Endpoint
+0xfffffe00074fad7b [com.apple.driver.AppleHPM] %s::%d:Found the ANS2Endpoint1
+
+0xfffffe000750c472 [com.apple.driver.AppleHapticsSupportLEAP] [PCIe:%u %llu ns] Endpoint failed to respond successfully after spec mandated wait time
+
+0xfffffe0007616b28 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyOSLogEndpoint
+0xfffffe0007616b3d [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyOSLogEndpoint
+0xfffffe0007616c2b [com.apple.driver.AppleM2ScalerCSCDriver] bool RTBuddyOSLogEndpoint::_initWithOptions(IOSlaveProcessor *)
+0xfffffe0007616c87 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyOSLogEndpoint.cpp
+0xfffffe0007616cf0 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyOSLogEndpoint::_handleNewCoalescerRequest(const mbi_msg_t)
+0xfffffe0007616dbe [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyOSLogEndpoint::_handleSourceInfoRegister(const mbi_msg_t)
+0xfffffe0007616eda [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyOSLogEndpoint::_handleSourceInfoUUID(const mbi_msg_t)
+0xfffffe0007616fc5 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyOSLogEndpoint::_handleSourceInfoRole(const mbi_msg_t)
+0xfffffe000761710c [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyOSLogEndpoint::_handleFlushRequest(const mbi_msg_t)
+0xfffffe0007617267 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyOSLogEndpoint::_freeOSLogSegment()
+0xfffffe00076182b1 [com.apple.driver.AppleM2ScalerCSCDriver] 
+    dir   endpoint      timestamp           msg
+    ====  ============  ==================  ==================
+
+0xfffffe000761a275 [com.apple.driver.AppleM2ScalerCSCDriver] "RTBuddy(%s)::%s " "message %llx for unknown endpoint %d" "\n%s" @%s:%d
+0xfffffe000761a334 [com.apple.driver.AppleM2ScalerCSCDriver] endpointHandle < _endpoints.size()
+0xfffffe000761a9b0 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyCoreAnalyticsEndpoint
+0xfffffe000761a9cd [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyCoreAnalyticsEndpoint
+0xfffffe000761aa6e [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyCoreAnalyticsEndpoint.cpp
+0xfffffe000761aa8f [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyCoreAnalyticsEndpoint::_messageHandler(void *, void *)
+0xfffffe000761ab61 [com.apple.driver.AppleM2ScalerCSCDriver] bool RTBuddyCoreAnalyticsEndpoint::_handleEvent(unsigned int)
+0xfffffe000761b602 [com.apple.driver.AppleM2ScalerCSCDriver] !_isStandAlone || _endpoints.size() == 0
+0xfffffe000761bb22 [com.apple.driver.AppleM2ScalerCSCDriver] endpointForHandle
+0xfffffe000761bb34 [com.apple.driver.AppleM2ScalerCSCDriver] virtual IOSlaveEndpoint *RTBuddy::endpointForHandle(OSObject *, IOSlaveEndpoint::Action, UInt32, void *)
+0xfffffe000761bb9d [com.apple.driver.AppleM2ScalerCSCDriver] nullptr != endpoint
+0xfffffe000761bbb1 [com.apple.driver.AppleM2ScalerCSCDriver] createEndpoint
+0xfffffe000761bbc0 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEndpoint *RTBuddy::createEndpoint(unsigned int)
+0xfffffe000761bc63 [com.apple.driver.AppleM2ScalerCSCDriver] nullptr != (_epIOReporting = RTBuddyIOReportingEndpoint::withOptions(this))
+0xfffffe000761bd01 [com.apple.driver.AppleM2ScalerCSCDriver] releaseEndpoint
+0xfffffe000761bd11 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddy::releaseEndpoint(unsigned int)
+0xfffffe000761bd76 [com.apple.driver.AppleM2ScalerCSCDriver] resizeEndpointList
+0xfffffe000761bd89 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddy::resizeEndpointList(unsigned int)
+0xfffffe000761c3b5 [com.apple.driver.AppleM2ScalerCSCDriver] claim-wake-endpoint-flags
+0xfffffe000761c9ec [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == getWorkLoop()->addEventSource(_endpointPSEventSource)
+0xfffffe000761cbef [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEndpoint
+0xfffffe000761cbff [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyEndpoint
+0xfffffe000761cc32 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEndpointService
+0xfffffe000761cc49 [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyEndpointService
+0xfffffe000761cc84 [com.apple.driver.AppleM2ScalerCSCDriver] %s queue overflow for %s endpoint (id=%d, queue size=%u)
+%s
+0xfffffe000761cce1 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEndpoint.cpp
+0xfffffe000761ccf5 [com.apple.driver.AppleM2ScalerCSCDriver] index >= MBI_ENDPOINT_FIRST_USER
+0xfffffe000761cd16 [com.apple.driver.AppleM2ScalerCSCDriver] %sEndpoint%u
+0xfffffe000761cd23 [com.apple.driver.AppleM2ScalerCSCDriver] %s:%d Assertion failed: %s : RTBuddyEndpointService doesn't work with built-in endpoints: %u
+
+0xfffffe000761cd81 [com.apple.driver.AppleM2ScalerCSCDriver] index >= MBI_ENDPOINT_NUM_BUILT_IN
+0xfffffe000761cda4 [com.apple.driver.AppleM2ScalerCSCDriver] %s.MBIEndpoint.%u
+0xfffffe000761cdcf [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyIOReportingEndpoint
+0xfffffe000761cdea [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyIOReportingEndpoint
+0xfffffe000761ce2a [com.apple.driver.AppleM2ScalerCSCDriver] virtual bool RTBuddyIOReportingEndpoint::start(IOService *)
+0xfffffe000761cec5 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyIOReportingEndpoint.cpp
+0xfffffe000761cf15 [com.apple.driver.AppleM2ScalerCSCDriver] bool RTBuddyIOReportingEndpoint::_initWithOptions(IOSlaveProcessor *)
+0xfffffe000761cfc3 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyIOReportingEndpoint::_messageHandler(void *, void *)
+0xfffffe000761d19b [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyIOReportingEndpoint::_updateRemoteReportersGated()
+0xfffffe000761d270 [com.apple.driver.AppleM2ScalerCSCDriver] IOReporter *RTBuddyIOReportingEndpoint::_addReporter(const io_reporting_reporter_t &, OSBoundedPtr<const uint8_t>)
+0xfffffe000761d505 [com.apple.driver.AppleM2ScalerCSCDriver] IOReporter *RTBuddyIOReportingEndpoint::_getReporter(uint64_t)
+0xfffffe000761d591 [com.apple.driver.AppleM2ScalerCSCDriver] !_endpointActive
+0xfffffe000761d5ba [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyIOReportingEndpoint::_apInitiatedUpdateGated()
+0xfffffe000761d6e6 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyCrashlogEndpoint
+0xfffffe000761d6fe [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyCrashlogEndpoint
+0xfffffe000761d757 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyCrashlogEndpoint::_messageHandler(void *, void *)
+0xfffffe000761d7d5 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyCrashlogEndpoint.cpp
+0xfffffe000761d960 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyCrashlogEndpoint::_synchronize(IsPolling, bool, IOCommandGate::Action, void *, void *, void *, void *)
+0xfffffe000761da0a [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyCrashlogEndpoint::_checkForCrashGated(uintptr_t)
+0xfffffe000761da8b [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyCrashlogEndpoint::setCrashlogBufferAddress(IOPhysicalAddress, size_t)
+0xfffffe000761daf2 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyCrashlogEndpoint::_allocateLocalBuffer()
+0xfffffe000761e11e [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyManagementEndpoint
+0xfffffe000761e138 [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyManagementEndpoint
+0xfffffe000761e19d [com.apple.driver.AppleM2ScalerCSCDriver] bool RTBuddyManagementEndpoint::_initWithOptions(IOSlaveProcessor *)
+0xfffffe000761e1f9 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyManagementEndpoint.cpp
+0xfffffe000761e318 [com.apple.driver.AppleM2ScalerCSCDriver] "RTBuddy(%s)::%s " "unsupported message received on management endpoint: 0x%016llx" "\n%s" @%s:%d
+0xfffffe000761e3f9 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyManagementEndpoint::_handleHello(mbi_msg_t)
+0xfffffe000761e59b [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyManagementEndpoint::_handlePowerAck(mbi_msg_t)
+0xfffffe000761e665 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyManagementEndpoint::_handleEPRollCall(mbi_msg_t)
+0xfffffe000761e6db [com.apple.driver.AppleM2ScalerCSCDriver] endpoints
+0xfffffe000761e9c2 [com.apple.driver.AppleM2ScalerCSCDriver]             ... crashlog endpoint was not found.
+
+0xfffffe000761f59f [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddySyslogEndpoint
+0xfffffe000761f5b5 [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddySyslogEndpoint
+0xfffffe000761f624 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddySyslogEndpoint::_messageHandler(void *, void *)
+0xfffffe000761f684 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddySyslogEndpoint.cpp
+0xfffffe000761f6b0 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddySyslogEndpoint::_handleDimensions(mbi_msg_t)
+0xfffffe000761f7a5 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddySyslogEndpoint::_handleRequestSyslogBuffer(mbi_msg_t)
+0xfffffe000761f922 [com.apple.driver.AppleM2ScalerCSCDriver] unsigned int RTBuddySyslogEndpoint::_maxEntrySize() const
+0xfffffe000761f96d [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEndpointPSEventSource
+0xfffffe000761f98a [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyEndpointPSEventSource
+0xfffffe000761f9b7 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyKdebugEndpoint
+0xfffffe000761f9cd [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyKdebugEndpoint
+0xfffffe000761fa17 [com.apple.driver.AppleM2ScalerCSCDriver] virtual void RTBuddyKdebugEndpoint::enable()
+0xfffffe000761fa44 [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == _processor->getWorkLoop()->runAction (OSMemberFunctionCast(IOWorkLoop::Action, this, &RTBuddyKdebugEndpoint::_kdebugSendHostReadyAction), this)
+0xfffffe000761fae8 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyKdebugEndpoint.cpp
+0xfffffe000761fb24 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyKdebugEndpoint::_kdebugSendHostReadyAction()
+0xfffffe000761fb9d [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyKdebugEndpoint::_kdebugSendEnabledState()
+0xfffffe000761fbef [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyKdebugEndpoint::_kdebugSendFlushRequest()
+0xfffffe000761fca9 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyKdebugEndpoint::_kdebugSendTypefilterChangedNotification()
+0xfffffe000761fd03 [com.apple.driver.AppleM2ScalerCSCDriver] virtual void RTBuddyKdebugEndpoint::kdebugCallback(kd_callback_type, void *)
+0xfffffe000761fd50 [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == _processor->getWorkLoop()->runAction (OSMemberFunctionCast(IOWorkLoop::Action, this, &RTBuddyKdebugEndpoint::_kdebugSendEnabledState), this)
+0xfffffe000761fdf1 [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == _processor->getWorkLoop()->runAction (OSMemberFunctionCast (IOWorkLoop::Action, this, &RTBuddyKdebugEndpoint::_kdebugSendFlushRequest), this)
+0xfffffe000761fe93 [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == _processor->getWorkLoop()->runAction(OSMemberFunctionCast(IOWorkLoop::Action, this, &RTBuddyKdebugEndpoint::_kdebugTypefilterChangedGated), this, arg)
+0xfffffe000761ff86 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyKdebugEndpoint::_handleFlush(mbi_msg_t)
+0xfffffe000761ffca [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyKdebugEndpoint::_messageHandler(void *, void *)
+0xfffffe00076200d9 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyKdebugEndpoint::_handleBufferRequest(mbi_msg_t)
+0xfffffe0007620190 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyKdebugEndpoint::_handleHereIsMyBuffer(mbi_msg_t)
+0xfffffe00076201e7 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyKdebugEndpoint::_handleHereIsMyTypefilter(mbi_msg_t)
+0xfffffe00076206f4 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyTraceKitEndpoint
+0xfffffe000762070c [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyTraceKitEndpoint
+0xfffffe000762083b [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyTraceKitEndpoint.cpp
+0xfffffe0007620870 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_powerStateCallbackGated(const unsigned long *, const unsigned long *)
+0xfffffe00076208fb [com.apple.driver.AppleM2ScalerCSCDriver] virtual void RTBuddyTraceKitEndpoint::kdebugCallback(kd_callback_type, void *)
+0xfffffe000762094a [com.apple.driver.AppleM2ScalerCSCDriver] kIOReturnSuccess == _rtb->getWorkLoop()->runActionBlock(^IOReturn { switch (_state) { case TraceKitState::Unconfigured: return kIOReturnSuccess; case TraceKitState::Configured: case TraceKitState::Started: case TraceKitState::Stopped: break; } if (!_session->config.kdebug_managed) return kIOReturnSuccess; static const uint32_t DBG_RTKIT_TRACEKIT_CHUNK = DBG_RTKIT_CODE(DBG_RTK_TRACE, DBG_RTK_TRACE_DATA_V0); if (!kdebug_debugid_explicitly_enabled(DBG_RTKIT_TRACEKIT_CHUNK)) { return kIOReturnSuccess; } switch (reason) { case KD_CALLBACK_KDEBUG_ENABLED: case KD_CALLBACK_KDEBUG_DISABLED: return _enableGated(reason == KD_CALLBACK_KDEBUG_ENABLED); case KD_CALLBACK_SYNC_FLUSH: return _flushGated(); case KD_CALLBACK_TYPEFILTER_CHANGED: return kIOReturnSuccess; default: debug (ENDPOINT, "Unimplemented kernel callback reason: %x", reason); return kIOReturnSuccess; } })
+0xfffffe0007620cd3 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::releaseChunkCPUTrace(rtbuddy_cputrace_chunk_t)_block_invoke
+0xfffffe0007620d31 [com.apple.driver.AppleM2ScalerCSCDriver] getEndpoint()->sendMessage(&msg) == kIOReturnSuccess
+0xfffffe0007620d72 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_resetGated()
+0xfffffe0007620de4 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_configureGated(rtbuddy_trace_config_t, OSSharedPtr<RTBuddyTraceKitSession> &)
+0xfffffe0007620e8e [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_configureGated(rtbuddy_trace_config_t, OSSharedPtr<RTBuddyTraceKitSession> &)_block_invoke
+0xfffffe0007620f79 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::attach(rtbuddy_trace_attach_t, OSSharedPtr<RTBuddyTraceKitSession> &)_block_invoke
+0xfffffe0007621009 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_unconfigureGated()
+0xfffffe0007621051 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_hostVersionGated()
+0xfffffe0007621087 [com.apple.driver.AppleM2ScalerCSCDriver] _endpointActive
+0xfffffe00076210a4 [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_enableGated(const bool)
+0xfffffe00076210eb [com.apple.driver.AppleM2ScalerCSCDriver] IOReturn RTBuddyTraceKitEndpoint::_flushGated()
+0xfffffe0007621130 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyTraceKitEndpoint::_waitForBusyACKGated(void *)
+0xfffffe000762118c [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyTraceKitEndpoint::_waitForOutstandingRequestsGated()
+0xfffffe00076211eb [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyTraceKitEndpoint::_waitForStateTransitionsGated()
+0xfffffe000762123d [com.apple.driver.AppleM2ScalerCSCDriver] _setEndpointActiveGated
+0xfffffe0007621255 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyTraceKitEndpoint::_setEndpointActiveGated(bool)
+0xfffffe0007621291 [com.apple.driver.AppleM2ScalerCSCDriver] _waitForEndpointActiveGated
+0xfffffe00076212ad [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyTraceKitEndpoint::_waitForEndpointActiveGated()
+0xfffffe00076212e9 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyBuiltinEndpoint
+0xfffffe0007621300 [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyBuiltinEndpoint
+0xfffffe000762131c [com.apple.driver.AppleM2ScalerCSCDriver] bool RTBuddyBuiltinEndpoint::initWithOptions(IOSlaveProcessor *, IOSlaveEndpoint::Action, void *, uint32_t, const char *, unsigned int)
+0xfffffe00076213b4 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyBuiltinEndpoint.cpp
+0xfffffe00076213cf [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEntropyEndpoint
+0xfffffe00076213e6 [com.apple.driver.AppleM2ScalerCSCDriver] site.RTBuddyEntropyEndpoint
+0xfffffe0007621430 [com.apple.driver.AppleM2ScalerCSCDriver] void RTBuddyEntropyEndpoint::_handleEntropyRequest(mbi_msg_t)
+0xfffffe00076214a3 [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddyEntropyEndpoint.cpp
+0xfffffe000762156a [com.apple.driver.AppleM2ScalerCSCDriver] RTBuddy(%s): OSLog endpoint registering to logd(uuid: %s, role: %s, range_start: %u, range_end: %u, fw_type: %u)
+0xfffffe000768ff06 [com.apple.driver.ApplePMP] 
+YFKMailboxEndpointInterface
+0xfffffe0007693b4a [com.apple.driver.ApplePPMCPMS] scom.apple.Maps.xpc.connectionBroker.endpointRecorder
+0xfffffe0007695402 [com.apple.driver.ApplePPMCPMS] rcom.apple.corespeech.corespeechd.endpointer.service
+0xfffffe0007696e78 [com.apple.driver.ApplePPMCPMS] 
+AreXmedia.endpointmanager.xpc�
+0xfffffe0007697102 [com.apple.driver.ApplePPMCPMS] ecom.apple.coremedia.endpointstream.xpc
+0xfffffe0007698352 [com.apple.driver.ApplePPMCPMS] SAppleSMCKeysEndpoint
+0xfffffe000769fc22 [com.apple.driver.ApplePPMCPMS] [IOAccessoryHIDDeviceEndpoint

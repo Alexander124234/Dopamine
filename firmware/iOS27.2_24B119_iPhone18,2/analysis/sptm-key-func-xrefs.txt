@@ -1,0 +1,12 @@
+### code addresses referencing key __func__ strings (ADRP+ADD)
+(the ADRP sits inside the function that owns the name; scan back for prologue)
+uat_dekker_gate_lock: 0xfffffff0270c7e70, 0xfffffff0270c89fc, 0xfffffff0270c9cbc, 0xfffffff0270cb088, 0xfffffff0270cd568
+uat_dekkerlock_lock: 0xfffffff0270c7d20, 0xfffffff0270c8878, 0xfffffff0270c9bec, 0xfffffff0270caf6c, 0xfffffff02710b5f0
+perform_gmmu_tlbi_if_needed: 0xfffffff02710b37c, 0xfffffff02710b394
+uat_sync_outer_tlb_sapt_flush: 0xfffffff0270c8018, 0xfffffff0270c8afc, 0xfffffff0270c9d94, 0xfffffff0270cb1d0, 0xfffffff02710b804
+validate_dispatch_endpoint_id: 0xfffffff027103d08
+sptm_uat_revoke_sapt_multipage: 0xfffffff0270c75fc, 0xfffffff0270c7640, 0xfffffff0270c76d4, 0xfffffff0270c7754
+sptm_broadcast_tlbi: 0xfffffff0270f2060, 0xfffffff0270f22f8, 0xfffffff0270f23ac, 0xfffffff0270f23d4, 0xfffffff0270f23ec
+issue_tlbi_by_addr: 0xfffffff0270c8228
+sapt_update_permissions_uat_unmap_sync: 0xfffffff0270c8a3c
+sapt_synchronize_permissions_update: 0xfffffff0270c7708, 0xfffffff0270ca860, 0xfffffff0270fc2b4, 0xfffffff02710b364

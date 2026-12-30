@@ -1,0 +1,20 @@
+{
+  "CFBundleDisplayName": "Code Signing Monitor Image4 Module",
+  "CFBundleExecutable": "libimage4_TXM.a",
+  "CFBundleIdentifier": "com.apple.security.libimage4.TXMonitor",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "image4_TXM",
+  "CFBundleShortVersionString": "7.0.0",
+  "CFBundleVersion": "374",
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTPlatformName": "iphoneos",
+  "DTPlatformVersion": "27.2",
+  "DTSDKBuild": "",
+  "DTSDKName": "iphoneos27.2.internal",
+  "DTXcode": "2700",
+  "DTXcodeBuild": "27A225b",
+  "DarwinBuilderBuild": "23A344017",
+  "DarwinBuilderVersion": "14.0",
+  "DarwinVariant": "RELEASE",
+  "NSHumanReadableCopyright": "Copyright \u00a9 2017-2024 Apple Inc. All rights reserved."
+}
