@@ -9,7 +9,7 @@ a real working trigger (eventually a jailbreak path), not just a stress oracle.
 - Keep this PoC **separate from the Dopamine app and Terminus exploit
   integration**. Do not wire it into `Application/Dopamine/Exploits/Terminus/`
   or alter the Dopamine app UX/flow.
-- Do not modify the original `/Users/john/lara-terminus` repo.
+- Do not modify the original local `lara-terminus` checkout (if present on the machine).
 - The PoC under `sptm_framelock_poc/` is a standalone app/research source. The
   build script may compile against Terminus sources vendored inside this
   Dopamine repo, but must not link the PoC into Dopamine itself.
@@ -32,12 +32,16 @@ a real working trigger (eventually a jailbreak path), not just a stress oracle.
   display name `SPTM PoC`). This separate build has XPF disabled
   (`SPTM_FRAMELOCK_HAVE_XPF=0`) and probes skipped
   (`SPTM_FRAMELOCK_SKIP_PROBES=1`), so FTE telemetry is disabled there.
-- External working app with XPF/FTE telemetry and bundled SPTM image:
-  `/Users/john/Documents/ChatGPT/sptm-poc/framelock/terminus_ipa/sptm_framelock_terminus_poc.ipa`
-  (source/README there). It is not committed to Dopamine.
-- Connected test iPad: `iPad19,1` / 27.2.1 / `24B8156`, UDID
-  `00008160-000A08140A40000A` (network connection). Panic logs can be pulled
-  with `ipsw idev -u <udid> crash pull -o <dir>` or
+- The separate app in this repo has XPF/FTE telemetry disabled so it needs no
+  external binaries or SPTM image. An XPF-enabled variant with FTE type
+  telemetry was used during research (with a bundled `sptm.t8160.im4p` and the
+  XPF/choma libraries); if that variant is not present on the current machine,
+  use the generic setup in this repo and reconstruct XPF telemetry only for
+  setup-time verification. The v20 fault/pwrite race itself does not require
+  XPF or FTE telemetry.
+- Test target: `iPad19,1` / 27.2.1 / `24B8156`. If a device is connected,
+  find its UDID with `idevice_id -l` (or `ipsw idev list`) and pull panic
+  logs with `ipsw idev -u <udid> crash pull -o <dir>` or
   `idevicecrashreport -u <udid> -p <dir>`.
 
 ## Key technical findings
