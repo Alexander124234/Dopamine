@@ -6,8 +6,16 @@ iOS/iPadOS 27.4 beta (`cash` -> `casah` in `frame_acquire`,
 `sptm_configure_shared_region`, `sptm_set_shared_region`).
 
 This directory is intentionally independent of Dopamine's Terminus exploit
-integration. It is meant to be compiled/used by the standalone minimal PoC app
-under `ChatGPT/sptm-poc/framelock/terminus_ipa` or adapted separately.
+integration. A separate standalone app lives in `app/`; build it from the repo
+root with:
+
+```sh
+sh sptm_framelock_poc/app/build_ipa.sh
+```
+
+The script compiles the app against the Terminus sources already vendored in
+`Application/Dopamine/Exploits/Terminus`, without modifying or linking the
+Dopamine app itself. It produces `sptm_framelock_poc/SPTMPoc.ipa`.
 
 Key v20 findings:
 - Frame table values sampled through KRW: `0x0b` = XNU_DEFAULT, `0x0e` =
