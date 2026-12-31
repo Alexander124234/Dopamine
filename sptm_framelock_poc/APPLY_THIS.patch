@@ -1,0 +1,29 @@
+--- sptm_framelock_poc.m
++++ sptm_framelock_poc.m
+@@ -56,10 +56,10 @@
+ #define SPTM_FRAMELOCK_SKIP_GPU_TESTS 0
+ #endif
+ /* v74: run Terminus diagnostics only; do not start the GPU unpin race. */
+ #ifndef SPTM_FRAMELOCK_PROBE_ONLY
+-#define SPTM_FRAMELOCK_PROBE_ONLY 1
++#define SPTM_FRAMELOCK_PROBE_ONLY 0
+ #endif
+ #ifndef SPTM_FRAMELOCK_DEBUG_RACE
+-#define SPTM_FRAMELOCK_DEBUG_RACE 0
++#define SPTM_FRAMELOCK_DEBUG_RACE 1
+ #endif
+ #ifndef SPTM_FRAMELOCK_DEBUG_SWEEP
+ #define SPTM_FRAMELOCK_DEBUG_SWEEP 0
+@@ -10599,9 +10599,9 @@
+     fl_krw_probe_signed_pwrite();
+ #endif
+ #if !SPTM_FRAMELOCK_SKIP_PROBES
+-    (void)fl_krw_setup_debug_race();
+-    fl_krw_probe_debug_rw_type();
++/* Always set up the debug-flagged race mapping when Terminus is available. */
++(void)fl_krw_setup_debug_race();
++#if !SPTM_FRAMELOCK_SKIP_PROBES
++    fl_krw_probe_debug_rw_type();
+ #endif
+     if (gFLKRW.active && gPTBase) {
+         uint8_t *probe = mmap(gPTBase, gPageSize, PROT_READ | PROT_WRITE,
