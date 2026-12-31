@@ -68,6 +68,15 @@ xcrun --sdk iphoneos clang $CFLAGS $SRCS \
     -lz \
     -lcompression
 
+if [ -f "$APP_DIR/execprobe.c" ]; then
+    xcrun --sdk iphoneos clang -target arm64e-apple-ios16.0 -march=armv8.3-a \
+        -isysroot "$SDK" -dynamiclib -O2 "$APP_DIR/execprobe.c" \
+        -o "$APP/libexecprobe.dylib"
+    codesign --force --sign - --identifier com.roooot.execprobe \
+        "$APP/libexecprobe.dylib"
+fi
+dd if=/dev/zero of="$APP/exec_page.bin" bs=16384 count=1 2>/dev/null
+
 cp "$APP_DIR/Info.plist" "$APP/Info.plist"
 printf 'APPL????' > "$APP/PkgInfo"
 cp "$TERM"/resources/*.hwx "$APP"/

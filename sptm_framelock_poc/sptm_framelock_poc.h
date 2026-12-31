@@ -26,6 +26,9 @@ int sptm_framelock_poc_run(sptm_fl_log_cb logger, int seconds);
 /// pmaps concurrently with the parent workers.
 int sptm_framelock_poc_prepare_helpers(void);
 
+/// Entry point for a spawned self-helper process (argv[1] == "--sptm-helper").
+int sptm_framelock_poc_helper_child(const char *shm_path, int index);
+
 /// Stop and reap helper processes, then release their shared control page.
 void sptm_framelock_poc_cleanup_helpers(void);
 
