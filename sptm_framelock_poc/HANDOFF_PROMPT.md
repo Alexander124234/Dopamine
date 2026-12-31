@@ -21,7 +21,7 @@ a real working trigger (eventually a jailbreak path), not just a stress oracle.
 
 ## Current code and build
 
-- `sptm_framelock_poc/sptm_framelock_poc.{h,m}`: standalone v20 PoC source.
+- `sptm_framelock_poc/sptm_framelock_poc.{h,m}`: standalone v1.11 PoC source.
 - `sptm_framelock_poc/app/{main.m,Info.plist,build_ipa.sh}`: minimal separate
   app. Build with:
   ```sh
@@ -37,7 +37,7 @@ a real working trigger (eventually a jailbreak path), not just a stress oracle.
   telemetry was used during research (with a bundled `sptm.t8160.im4p` and the
   XPF/choma libraries); if that variant is not present on the current machine,
   use the generic setup in this repo and reconstruct XPF telemetry only for
-  setup-time verification. The v20 fault/pwrite race itself does not require
+  setup-time verification. The v1.11 fault/pwrite race itself does not require
   XPF or FTE telemetry.
 - Test target: `iPad19,1` / 27.2.1 / `24B8156`. If a device is connected,
   find its UDID with `idevice_id -l` (or `ipsw idev list`) and pull panic
@@ -96,12 +96,10 @@ Observed problems with earlier triggers:
 
 ## What to do next
 
-1. Re-enable a GPU pin/unpin worker on the same debug-flagged shared file
-   mapping (MTLBuffer no-copy over the mapping + blit), while keeping Terminus
-   deinitialized before the race so a crash cannot panic the carrier. Monitor
-   `dfault/dpwrite/dgpu`, syslog, and whether a panic is truly SPTM-related
-   (look for SPTM violation strings, `INVALID_FRAME_TYPE`, frame-lock/type
-   panics) rather than `sbflush` carrier noise.
+1. The DEBUG_RACE path is now enabled by default. GPU pin/unpin workers run
+   against CPU pwrite/refault on the debug-flagged mapping after Terminus
+   deinit. Monitor for SPTM violations (INVALID_FRAME_TYPE, frame-lock/type
+   panics) vs carrier noise.
 2. If clean, increase same-frame contention: more pages/mappings, more fault
    and pwrite threads, calibrated timing, maybe multiple debug-flagged file
    pages/IPC. Use FTE telemetry in the XPF-enabled external app during setup
